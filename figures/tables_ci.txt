@@ -1,0 +1,80 @@
+
+=== Deletion AUC (NSL-KDD) ===
+                                              RF              LSTM       GCN-Service      GCN-Temporal
+SHAP                               0.697+/-0.052     0.586+/-0.041     0.596+/-0.029     0.504+/-0.029
+Standard LIME                      0.748+/-0.062     0.881+/-0.017     0.828+/-0.055     0.802+/-0.035
+Robust LIME (Covariance)           0.783+/-0.066     0.889+/-0.012     0.849+/-0.070     0.821+/-0.056
+Robust LIME (Covariance-DCA)       0.764+/-0.059     0.878+/-0.019     0.760+/-0.033     0.779+/-0.066
+Robust LIME (KNN)                  0.805+/-0.070     0.841+/-0.081     0.814+/-0.096     0.768+/-0.082
+Robust LIME (KNN-DCA)              0.788+/-0.072     0.837+/-0.075     0.802+/-0.104     0.760+/-0.079
+Integrated Gradients                           -     0.751+/-0.047     0.610+/-0.094     0.608+/-0.087
+
+=== Lipschitz Stability (NSL-KDD) ===
+                                              RF              LSTM       GCN-Service      GCN-Temporal
+SHAP                               0.522+/-0.060     0.944+/-0.005     0.960+/-0.005     0.982+/-0.003
+Standard LIME                      0.519+/-0.026     0.888+/-0.017     0.649+/-0.103     0.113+/-0.008
+Robust LIME (Covariance)           0.383+/-0.041     0.356+/-0.024     0.825+/-0.099     0.056+/-0.016
+Robust LIME (Covariance-DCA)       0.445+/-0.037     0.539+/-0.041     0.942+/-0.001     0.120+/-0.017
+Robust LIME (KNN)                            N/A               N/A               N/A               N/A
+Robust LIME (KNN-DCA)                        N/A               N/A               N/A               N/A
+Integrated Gradients                           -     0.998+/-0.000     0.998+/-0.000     0.998+/-0.000
+
+=== Domain Feasibility Rate (NSL-KDD) ===
+                                              RF              LSTM       GCN-Service      GCN-Temporal
+SHAP                                         N/A               N/A               N/A               N/A
+Standard LIME                      0.000+/-0.000     0.000+/-0.000     0.000+/-0.000     0.000+/-0.000
+Robust LIME (Covariance)           0.000+/-0.000     0.000+/-0.000     0.000+/-0.000     0.000+/-0.000
+Robust LIME (Covariance-DCA)       1.000+/-0.000     1.000+/-0.000     1.000+/-0.000     1.000+/-0.000
+Robust LIME (KNN)                  0.602+/-0.110     0.602+/-0.115     0.603+/-0.107     0.601+/-0.118
+Robust LIME (KNN-DCA)              1.000+/-0.000     1.000+/-0.000     1.000+/-0.000     1.000+/-0.000
+Integrated Gradients                           -               N/A               N/A               N/A
+
+=== IRA vs SHAP (NSL-KDD) ===
+                                              RF              LSTM       GCN-Service      GCN-Temporal
+SHAP                                         N/A               N/A               N/A               N/A
+Standard LIME                     -0.557+/-0.019    -0.388+/-0.058    -0.354+/-0.075    -0.409+/-0.080
+Robust LIME (Covariance)          -0.549+/-0.058    -0.505+/-0.061    -0.458+/-0.055    -0.605+/-0.056
+Robust LIME (Covariance-DCA)      -0.518+/-0.073    -0.393+/-0.066    -0.169+/-0.087    -0.351+/-0.093
+Robust LIME (KNN)                 -0.314+/-0.021    -0.316+/-0.094    -0.264+/-0.103    -0.311+/-0.105
+Robust LIME (KNN-DCA)             -0.362+/-0.059    -0.379+/-0.084    -0.473+/-0.099    -0.384+/-0.101
+Integrated Gradients                           -     0.532+/-0.072     0.080+/-0.081    -0.063+/-0.097
+
+=== Deletion AUC (CICIDS2017) ===
+                                              RF              LSTM       GCN-Service      GCN-Temporal
+SHAP                               0.996+/-0.003     0.979+/-0.009     0.738+/-0.018     0.612+/-0.011
+Standard LIME                      0.998+/-0.001     0.964+/-0.004     0.742+/-0.003     0.673+/-0.017
+Robust LIME (Covariance)           0.997+/-0.000     0.965+/-0.004     0.746+/-0.004     0.671+/-0.017
+Robust LIME (Covariance-DCA)       0.997+/-0.000     0.965+/-0.004     0.746+/-0.004     0.671+/-0.017
+Robust LIME (KNN)                  0.997+/-0.000     0.968+/-0.005     0.765+/-0.005     0.675+/-0.024
+Robust LIME (KNN-DCA)              0.997+/-0.000     0.968+/-0.005     0.765+/-0.005     0.675+/-0.024
+Integrated Gradients                           -     0.971+/-0.007     0.737+/-0.008     0.648+/-0.011
+
+=== Lipschitz Stability (CICIDS2017) ===
+                                              RF              LSTM       GCN-Service      GCN-Temporal
+SHAP                               0.466+/-0.051     0.294+/-0.135     0.683+/-0.095     0.911+/-0.020
+Standard LIME                      0.425+/-0.094     0.243+/-0.023     0.819+/-0.019     0.045+/-0.016
+Robust LIME (Covariance)           0.209+/-0.068     0.030+/-0.036     0.541+/-0.042     0.024+/-0.010
+Robust LIME (Covariance-DCA)       0.209+/-0.068     0.030+/-0.036     0.541+/-0.042     0.024+/-0.010
+Robust LIME (KNN)                            N/A               N/A               N/A               N/A
+Robust LIME (KNN-DCA)                        N/A               N/A               N/A               N/A
+Integrated Gradients                           -     0.986+/-0.002     0.988+/-0.001     0.980+/-0.002
+
+=== Domain Feasibility Rate (CICIDS2017) ===
+                                              RF              LSTM       GCN-Service      GCN-Temporal
+SHAP                                         N/A               N/A               N/A               N/A
+Standard LIME                      1.000+/-0.000     1.000+/-0.000     1.000+/-0.000     1.000+/-0.000
+Robust LIME (Covariance)           1.000+/-0.000     1.000+/-0.000     1.000+/-0.000     1.000+/-0.000
+Robust LIME (Covariance-DCA)       1.000+/-0.000     1.000+/-0.000     1.000+/-0.000     1.000+/-0.000
+Robust LIME (KNN)                  1.000+/-0.000     1.000+/-0.000     1.000+/-0.000     1.000+/-0.000
+Robust LIME (KNN-DCA)              1.000+/-0.000     1.000+/-0.000     1.000+/-0.000     1.000+/-0.000
+Integrated Gradients                           -               N/A               N/A               N/A
+
+=== IRA vs SHAP (CICIDS2017) ===
+                                              RF              LSTM       GCN-Service      GCN-Temporal
+SHAP                                         N/A               N/A               N/A               N/A
+Standard LIME                     -0.374+/-0.055    -0.669+/-0.046    -0.272+/-0.086    -0.585+/-0.072
+Robust LIME (Covariance)          -0.454+/-0.069    -0.690+/-0.050    -0.450+/-0.079    -0.539+/-0.048
+Robust LIME (Covariance-DCA)      -0.454+/-0.069    -0.688+/-0.065    -0.516+/-0.052    -0.565+/-0.062
+Robust LIME (KNN)                 -0.026+/-0.037    -0.606+/-0.091    -0.431+/-0.089    -0.427+/-0.073
+Robust LIME (KNN-DCA)             -0.026+/-0.037    -0.606+/-0.093    -0.424+/-0.087    -0.432+/-0.078
+Integrated Gradients                           -    -0.394+/-0.141    -0.137+/-0.084    -0.015+/-0.074

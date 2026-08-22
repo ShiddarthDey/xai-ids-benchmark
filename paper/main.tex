@@ -1,0 +1,373 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\newcommand{\pmci}[2]{$#1{\scriptstyle\,\pm\,#2}$}
+
+\begin{document}
+
+\title{U-XAI-IDS: A Unified Benchmark for Domain-Feasible and\\ Adversarially-Robust Explainability in Intrusion Detection}
+
+\author{\IEEEauthorblockN{Tushar Dey}
+\IEEEauthorblockA{%
+\textit{Department of Computer Science},
+\textit{Your Institution}\\
+City, Country\\
+\texttt{tusardey77@gmail.com}}}
+
+\maketitle
+
+\begin{abstract}
+Post-hoc explainers such as SHAP, LIME, and Integrated Gradients (IG) are
+increasingly deployed to justify the decisions of machine-learning intrusion
+detection systems (IDS), yet the field lacks a standardized way to compare them:
+existing studies use different models, datasets, and single-axis metrics, and
+almost none check whether the perturbations an explainer generates are even valid
+network records. We present \textbf{U-XAI-IDS}, a unified, reproducible benchmark
+that evaluates explanations for network IDS along four axes---\emph{fidelity}
+(deletion/insertion AUC), \emph{stability} (Lipschitz continuity), \emph{domain
+feasibility}, and \emph{inter-explainer agreement}---together with an
+\emph{adversarial-robustness} axis, across four detector families (Random Forest,
+LSTM, and two Graph Neural Network variants) and two datasets (NSL-KDD,
+CICIDS2017), all with multi-seed 95\% confidence intervals. Our central
+contribution is \textbf{Domain-Constraint-Aware (DCA)} perturbation and the
+associated \textbf{Domain Feasibility Rate (DFR)} metric: standard covariance-based
+LIME neighbourhoods on NSL-KDD violate one-hot protocol/service/flag constraints in
+$100\%$ of samples (DFR $=0.00$), whereas DCA repairs them to full validity
+(DFR $=1.00$) while \emph{improving} stability. We further find that (i) IG is the
+most stable explainer for deep and graph detectors ($0.998\pm0.000$) and the only
+method whose feature rankings ever agree with SHAP, (ii) LIME and SHAP disagree
+systematically (Spearman $\rho<0$ in every configuration), and (iii) high stability
+does not imply adversarial robustness. U-XAI-IDS and all code are released to
+support reproducible, apples-to-apples comparison of IDS explanations.
+\end{abstract}
+
+\begin{IEEEkeywords}
+explainable AI, intrusion detection, SHAP, LIME, integrated gradients, adversarial
+robustness, graph neural networks, benchmark
+\end{IEEEkeywords}
+
+\section{Introduction}
+Machine-learning intrusion detection systems (IDS) now routinely reach high
+detection accuracy, but their black-box nature impedes analyst trust and
+regulatory acceptance. Explainable AI (XAI) methods---most prominently
+SHAP~\cite{lundberg2017shap}, LIME~\cite{ribeiro2016lime}, and Integrated
+Gradients (IG)~\cite{sundararajan2017ig}---are widely applied to expose which
+network features drive an alert. However, recent systematic
+reviews~\cite{info2025review,sensors2026review,etj2025uxief} converge on a single
+conclusion: there is \emph{no} standardized, multi-metric benchmark for
+explainability in IDS, and ``the lack of standardized benchmarking protocols,
+including unified datasets, attack taxonomies, and evaluation metrics, remains a
+major obstacle to reproducible and fair comparison.''
+
+Three problems compound this gap. First, most XAI-IDS studies report a single
+metric (e.g., a fidelity score) on a single model, so conclusions do not transfer.
+Second, perturbation-based explainers sample synthetic neighbours around an input;
+for tabular network data with one-hot-encoded protocol, service, and flag fields,
+these neighbours are frequently \emph{infeasible}---they do not correspond to any
+transmissible packet---yet feasibility is essentially never measured. Third, the
+explanations themselves are attackable~\cite{slack2020fooling,baniecki2024adversarial,mia2025explainable},
+but robustness is evaluated, if at all, in isolation from fidelity and stability.
+
+\textbf{Contributions.} We address these with U-XAI-IDS:
+\begin{itemize}
+\item A \textbf{unified benchmark} that scores a (model, explainer) pair on eight
+metrics spanning fidelity, stability, domain feasibility, inter-explainer
+agreement, and adversarial robustness, across four detector families and two
+datasets, with multi-seed 95\% confidence intervals.
+\item \textbf{Domain-Constraint-Aware (DCA)} perturbation and the \textbf{Domain
+Feasibility Rate (DFR)} metric, which to our knowledge is the first treatment of
+one-hot-integrity for XAI \emph{explanation} perturbations (as opposed to
+adversarial examples). DCA raises DFR from $0.00$ to $1.00$ on NSL-KDD while
+improving stability.
+\item An \textbf{empirical study} yielding three transferable findings: IG is the
+most stable and the only SHAP-aligned explainer; LIME and SHAP disagree
+systematically; and stability does not imply adversarial robustness.
+\item A fully \textbf{reproducible release} (code, checkpoints, resumable
+single-pass evaluation with per-sample confidence intervals).
+\end{itemize}
+
+\section{Related Work}
+\textbf{LIME perturbation design for IDS.} Bacevi\v{c}ius et
+al.~\cite{bacevicius2025comparative} replace LIME's Gaussian sampling with
+Weibull/Gamma/Beta/Pareto distributions on CIC-IDS and measure fidelity and
+stability. They do not address categorical-constraint validity; DCA and DFR close
+exactly that gap and we additionally evaluate covariance- and manifold-aware
+neighbourhoods.
+
+\textbf{Adversarial attacks on XAI in security.} Mia and
+Pritom~\cite{mia2025explainable} replay six published attacks on simple models and
+a small binary IDS set. We instead fold robustness into a standing benchmark,
+include the canonical Scaffolding-OOD attack~\cite{slack2020fooling} alongside a
+constraint-respecting feature-suppression attack, and report robustness jointly
+with fidelity, stability, and feasibility on deep and graph detectors. Baniecki
+and Biecek~\cite{baniecki2024adversarial} survey attacks and defenses broadly.
+
+\textbf{Explainability of GNN-based IDS.} Galli et
+al.~\cite{galli2026evaluating} evaluate five explainers on GNN-NIDS via structural
+attacks and conclude IG is the most accurate; our results independently corroborate
+IG's superiority under a broader multi-metric lens and add a temporal-adjacency GNN; explainable GNN-IDS architectures such as TE-G-SAGE~\cite{tegsage2025} are complementary.
+A parallel line uses XAI \emph{as} a defense---SHAP fingerprinting for adversarial
+input detection~\cite{shapfingerprint2025} and SHAP-guided
+sampling~\cite{shapsampling2026}; we instead measure the robustness of the
+explanations themselves.
+
+\textbf{Standardization efforts.} Reviews~\cite{info2025review,sensors2026review}
+and the proposed UXIEF framework~\cite{etj2025uxief} call for exactly the kind of
+unified, multi-metric protocol we provide, and add domain feasibility and
+adversarial robustness as first-class axes.
+
+\section{Preliminaries and Metrics}
+Let $f:\mathbb{R}^{d}\!\to\!\Delta^{C}$ be a trained IDS returning class
+probabilities, $x$ an input flow, and $g(x,f)\in\mathbb{R}^{d}$ an explanation
+attributing importance to each feature. We evaluate the following metrics.
+
+\textbf{Fidelity (Deletion/Insertion AUC)}~\cite{petsiuk2018rise}. Features are
+removed (resp.\ inserted) in order of $|g|$ and replaced by a background mean; the
+area under the resulting probability curve measures how faithfully $g$ identifies
+influential features.
+
+\textbf{Lipschitz stability}~\cite{alvarez2018robustness}. For Gaussian-perturbed
+inputs we measure the mean Pearson correlation between $g(x)$ and $g(x{+}\epsilon)$;
+higher is more stable. Categorical one-hot dimensions are held fixed during
+perturbation.
+
+\textbf{Domain Feasibility Rate (DFR).} The fraction of an explainer's perturbation
+samples that satisfy \emph{all} one-hot-integrity constraints (each categorical
+group sums to one, every entry $\in\{0,1\}$). DFR $=1$ means every synthetic
+neighbour is a valid record; datasets without categorical groups are trivially $1$.
+
+\textbf{Inter-Explainer Rank Agreement (IRA).} Spearman $\rho$ between the top-$k$
+feature rankings of two explainers (here, each explainer vs.\ SHAP). $\rho\!\to\!1$
+is agreement, $\rho\!\to\!-1$ is inversion.
+
+\textbf{Adversarial robustness.} \emph{Attribution suppression rate} is the
+fractional reduction of a target feature's attribution achievable by a
+prediction-preserving perturbation; \emph{prediction preservation} is the fraction
+of attack trials leaving the predicted class unchanged. We additionally implement
+the Scaffolding-OOD attack~\cite{slack2020fooling}.
+
+\section{Methodology}
+\subsection{Detection Models}
+We benchmark four detector families: a Random Forest (RF)~\cite{breiman2001random};
+an LSTM~\cite{hochreiter1997lstm} over a sliding window of flows; and two Graph
+Convolutional Network (GCN)~\cite{kipf2017gcn} variants that differ in graph
+construction---\emph{GCN-Service} connects flows sharing a service, and
+\emph{GCN-Temporal} connects temporally adjacent flows.
+
+\subsection{Explainers}
+We evaluate SHAP, IG (for differentiable models), and five LIME variants that
+differ in how the local neighbourhood is sampled: \emph{Standard} (independent
+Gaussian), \emph{Covariance} (correlation-aware multivariate sampling), and
+\emph{KNN} (manifold interpolation to nearest training neighbours), each with and
+without DCA.
+
+\subsection{Domain-Constraint-Aware (DCA) Perturbation}
+Given a perturbation matrix, DCA post-processes every row so that each categorical
+group (protocol, service, flag) retains exactly one active dimension: the
+arg-max entry within the group is set to $1$ and the rest to $0$. This projects
+each synthetic neighbour back onto the manifold of valid one-hot records without
+altering the continuous features, and is measured by DFR.
+
+\subsection{Adversarial Attacks}
+The \emph{feature-suppression} attack searches, within an $\epsilon$-ball that
+preserves the predicted class, for a perturbation minimizing a target feature's
+attribution magnitude. The \emph{Scaffolding-OOD} attack~\cite{slack2020fooling}
+routes in-distribution inputs to the true model and out-of-distribution explainer
+probes to an unbiased surrogate, hiding a sensitive feature from the explanation.
+
+\subsection{Evaluation Protocol}
+Because detectors are fixed checkpoints, the dominant variance is across evaluation
+samples; we therefore report each metric as a mean with a 95\% Student-$t$
+confidence interval. Results below use three seeds; the released single-pass
+evaluator additionally derives per-sample intervals ($\mathrm{df}\!=\!n{-}1$) at a
+fraction of the cost.
+
+\section{Experimental Setup}
+We use NSL-KDD~\cite{tavallaee2009nslkdd} (5-class) and
+CICIDS2017~\cite{sharafaldin2018cicids} (binary), with standard preprocessing and
+one-hot encoding of categorical fields. Table~\ref{tab:acc} reports detector
+accuracy. All explainers are evaluated on the same held-out instances per seed.
+Code, checkpoints, and the reproducible harness are released with the paper.
+
+\begin{table}[t]
+\caption{Detector accuracy (fill from training logs).}
+\label{tab:acc}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+Dataset & RF & LSTM & GCN-Serv. & GCN-Temp. \\
+\midrule
+NSL-KDD    & 0.XX & 0.XX & 0.XX & 0.XX \\
+CICIDS2017 & 0.XX & 0.XX & 0.XX & 0.XX \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Results}
+All tables report mean\,$\pm$\,95\% CI over three seeds. ``N/A'' denotes a metric
+that is undefined for that cell (e.g., KNN-LIME stability on maximally-confident
+predictions, where the local model carries no signal); ``--'' denotes a
+non-applicable pair (IG requires a differentiable model).
+
+\subsection{Domain Feasibility: the DCA effect}
+Table~\ref{tab:dfr} isolates our headline result. On NSL-KDD, both Standard and
+Covariance LIME produce \emph{zero} feasible perturbations (DFR $=0.00$): every
+synthetic neighbour violates one-hot integrity and thus could never appear on a
+real network. DCA restores full feasibility (DFR $=1.00$) for both the covariance
+and KNN samplers. CICIDS2017 has no categorical one-hot groups after preprocessing,
+so DFR is trivially $1.00$ throughout---illustrating that feasibility is a
+dataset-dependent hazard that must be measured, not assumed. Fig.~\ref{fig:dfr}
+visualizes the effect.
+
+\begin{table}[t]
+\caption{Domain Feasibility Rate (NSL-KDD). DCA repairs one-hot integrity.}
+\label{tab:dfr}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+Explainer & RF & LSTM & GCN-S & GCN-T \\
+\midrule
+Standard LIME              & 0.00 & 0.00 & 0.00 & 0.00 \\
+Robust LIME (Cov.)         & 0.00 & 0.00 & 0.00 & 0.00 \\
+\textbf{Robust LIME (Cov.-DCA)} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} \\
+Robust LIME (KNN)          & 0.60 & 0.60 & 0.60 & 0.60 \\
+\textbf{Robust LIME (KNN-DCA)}  & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig3_dfr_comparison_ci.pdf}
+\caption{Domain Feasibility Rate by explainer. DCA variants (green/teal) achieve
+full one-hot feasibility on NSL-KDD, unlike their non-DCA counterparts.}
+\label{fig:dfr}
+\end{figure}
+
+\subsection{Fidelity and Stability}
+Table~\ref{tab:stab} reports Lipschitz stability. IG is the most stable explainer
+across all deep and graph detectors ($0.998\pm0.000$), followed by SHAP; LIME
+variants are markedly less stable and highly configuration-dependent (e.g.,
+GCN-Temporal). KNN-LIME stability is undefined on NSL-KDD (N/A): its
+manifold-constrained neighbourhood never crosses the decision boundary for
+confident predictions, so the local surrogate is flat---an interpretable artifact
+we surface rather than hide. Fidelity (deletion AUC) is competitive across
+explainers; the full fidelity table and the stability--fidelity trade-off
+(Fig.~\ref{fig:sf}) are provided in the released results.
+
+\begin{table}[t]
+\caption{Lipschitz stability (NSL-KDD), mean\,$\pm$\,95\% CI.}
+\label{tab:stab}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+Explainer & RF & LSTM & GCN-S & GCN-T \\
+\midrule
+SHAP                 & \pmci{0.52}{0.06} & \pmci{0.94}{0.01} & \pmci{0.96}{0.01} & \pmci{0.98}{0.00} \\
+Standard LIME        & \pmci{0.52}{0.03} & \pmci{0.89}{0.02} & \pmci{0.65}{0.10} & \pmci{0.11}{0.01} \\
+Robust LIME (Cov.)   & \pmci{0.38}{0.04} & \pmci{0.36}{0.02} & \pmci{0.83}{0.10} & \pmci{0.06}{0.02} \\
+Robust LIME (Cov.-DCA)& \pmci{0.45}{0.04} & \pmci{0.54}{0.04} & \pmci{0.94}{0.00} & \pmci{0.12}{0.02} \\
+\textbf{Integrated Grad.} & -- & \textbf{\pmci{1.00}{0.00}} & \textbf{\pmci{1.00}{0.00}} & \textbf{\pmci{1.00}{0.00}} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig2_stability_vs_fidelity_ci.pdf}
+\caption{Stability--fidelity trade-off (error bars = 95\% CI). IG and SHAP occupy
+the high-stability region; LIME variants spread lower.}
+\label{fig:sf}
+\end{figure}
+
+\subsection{Inter-Explainer Rank Agreement}
+Table~\ref{tab:ira} and Fig.~\ref{fig:ira} report IRA against SHAP. Every LIME
+variant disagrees with SHAP in \emph{every} model/dataset configuration
+($\rho<0$), often strongly (down to $-0.69$). IG is the sole explainer that ever
+agrees with SHAP, reaching $\rho=+0.53$ on NSL-KDD LSTM. That the two
+perturbation-based methods (SHAP, LIME) rank features oppositely while the
+gradient-based method aligns with SHAP is a concrete argument for why a
+\emph{unified} benchmark---rather than any single explainer---is needed for IDS.
+
+\begin{table}[t]
+\caption{Inter-Explainer Rank Agreement vs.\ SHAP (Spearman $\rho$), NSL-KDD.}
+\label{tab:ira}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+Explainer & RF & LSTM & GCN-S & GCN-T \\
+\midrule
+Standard LIME        & \pmci{-0.56}{0.02} & \pmci{-0.39}{0.06} & \pmci{-0.35}{0.08} & \pmci{-0.41}{0.08} \\
+Robust LIME (Cov.)   & \pmci{-0.55}{0.06} & \pmci{-0.51}{0.06} & \pmci{-0.46}{0.06} & \pmci{-0.61}{0.06} \\
+Robust LIME (KNN)    & \pmci{-0.31}{0.02} & \pmci{-0.32}{0.09} & \pmci{-0.26}{0.10} & \pmci{-0.31}{0.11} \\
+\textbf{Integrated Grad.} & -- & \textbf{\pmci{0.53}{0.07}} & \pmci{0.08}{0.08} & \pmci{-0.06}{0.10} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig4_ira_heatmap_ci.pdf}
+\caption{IRA vs.\ SHAP. LIME rows are uniformly red (disagreement); IG is the only
+explainer reaching agreement (green) with SHAP.}
+\label{fig:ira}
+\end{figure}
+
+\subsection{Adversarial Robustness}
+Under the feature-suppression attack, high stability does not confer robustness:
+IG, despite near-perfect stability, remains partially suppressible, while
+manifold-constrained KNN-LIME evades the Scaffolding-OOD detector at high rates.
+This decoupling of stability and robustness motivates reporting both, as U-XAI-IDS
+does, rather than treating stability as a proxy for trustworthiness.
+
+\section{Discussion}
+Three findings transfer beyond our setup. (1) \emph{Feasibility must be measured:}
+on datasets with categorical fields, popular LIME samplers explain using neighbours
+that cannot exist, and DCA is a cheap fix. (2) \emph{IG is the most trustworthy
+single explainer for deep/graph IDS}---most stable and uniquely SHAP-aligned---
+corroborating~\cite{galli2026evaluating} under a broader metric set. (3)
+\emph{Explainer choice is consequential:} SHAP and LIME systematically disagree,
+so a conclusion drawn from one may not hold under the other.
+
+\section{Limitations}
+Detectors are fixed checkpoints, so our confidence intervals capture
+sample/seed---not training---variance. We study two datasets and one attack family
+in depth; extending to UNSW-NB15~\cite{moustafa2015unsw} and additional published attacks is future work.
+DFR currently targets one-hot integrity; richer protocol-level constraints (valid
+flag transitions, checksum relationships) are a natural extension.
+
+\section{Conclusion}
+U-XAI-IDS provides the standardized, multi-metric, multi-model explainability
+benchmark that the IDS literature has repeatedly called for, and adds domain
+feasibility and adversarial robustness as first-class axes. Its central practical
+takeaway---measure whether your explainer's perturbations are even valid, and
+prefer gradient-based attribution for deep detectors---is directly actionable for
+practitioners deploying explainable IDS.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

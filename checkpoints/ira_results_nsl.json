@@ -1,0 +1,33 @@
+{
+  "rf": {
+    "Standard LIME": -0.508143394687122,
+    "Robust LIME (Covariance)": -0.5403448179794614,
+    "Robust LIME (Covariance-DCA)": -0.5283953762084612,
+    "Robust LIME (KNN)": -0.23317523465973938,
+    "Robust LIME (KNN-DCA)": -0.19609641981605427
+  },
+  "lstm": {
+    "Standard LIME": -0.5167058587507685,
+    "Robust LIME (Covariance)": -0.4313032865609481,
+    "Robust LIME (Covariance-DCA)": -0.3576250193502547,
+    "Robust LIME (KNN)": -0.2857354616818496,
+    "Robust LIME (KNN-DCA)": -0.30169132569874757,
+    "Integrated Gradients": 0.45833156598271474
+  },
+  "gcn_service": {
+    "Standard LIME": -0.2941455157192615,
+    "Robust LIME (Covariance)": -0.4195016480546122,
+    "Robust LIME (Covariance-DCA)": -0.25995505032341387,
+    "Robust LIME (KNN)": -0.2745392585554802,
+    "Robust LIME (KNN-DCA)": -0.34796288996919666,
+    "Integrated Gradients": 0.1369530064124973
+  },
+  "gcn_temporal": {
+    "Standard LIME": -0.3757518473185548,
+    "Robust LIME (Covariance)": -0.5793226028896554,
+    "Robust LIME (Covariance-DCA)": -0.18076811879886984,
+    "Robust LIME (KNN)": -0.33859645164227625,
+    "Robust LIME (KNN-DCA)": -0.26612949623159826,
+    "Integrated Gradients": 0.0594663751996215
+  }
+}

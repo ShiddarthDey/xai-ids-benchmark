@@ -1,0 +1,490 @@
+[
+  {
+    "feature": "dst_host_count",
+    "importance": 0.042274340987205505
+  },
+  {
+    "feature": "dst_host_serror_rate",
+    "importance": 0.03624223545193672
+  },
+  {
+    "feature": "dst_host_same_src_port_rate",
+    "importance": 0.03548364341259003
+  },
+  {
+    "feature": "count",
+    "importance": 0.03483346849679947
+  },
+  {
+    "feature": "same_srv_rate",
+    "importance": 0.03012341633439064
+  },
+  {
+    "feature": "num_failed_logins",
+    "importance": 0.026941275224089622
+  },
+  {
+    "feature": "dst_host_diff_srv_rate",
+    "importance": 0.02613874152302742
+  },
+  {
+    "feature": "dst_host_srv_count",
+    "importance": 0.0235209371894598
+  },
+  {
+    "feature": "dst_host_srv_serror_rate",
+    "importance": 0.018456552177667618
+  },
+  {
+    "feature": "serror_rate",
+    "importance": 0.01834130845963955
+  },
+  {
+    "feature": "service_ftp_data",
+    "importance": 0.017889004200696945
+  },
+  {
+    "feature": "srv_serror_rate",
+    "importance": 0.017682228237390518
+  },
+  {
+    "feature": "dst_host_srv_diff_host_rate",
+    "importance": 0.017155198380351067
+  },
+  {
+    "feature": "diff_srv_rate",
+    "importance": 0.016908586025238037
+  },
+  {
+    "feature": "protocol_type_udp",
+    "importance": 0.014665374532341957
+  },
+  {
+    "feature": "srv_count",
+    "importance": 0.01134122721850872
+  },
+  {
+    "feature": "dst_host_rerror_rate",
+    "importance": 0.010548589751124382
+  },
+  {
+    "feature": "service_pop_3",
+    "importance": 0.009570327587425709
+  },
+  {
+    "feature": "flag_SF",
+    "importance": 0.009026271291077137
+  },
+  {
+    "feature": "logged_in",
+    "importance": 0.008162984624505043
+  },
+  {
+    "feature": "wrong_fragment",
+    "importance": 0.005825363099575043
+  },
+  {
+    "feature": "srv_diff_host_rate",
+    "importance": 0.005627620033919811
+  },
+  {
+    "feature": "dst_host_same_srv_rate",
+    "importance": 0.004963089246302843
+  },
+  {
+    "feature": "is_guest_login",
+    "importance": 0.004507269244641066
+  },
+  {
+    "feature": "protocol_type_tcp",
+    "importance": 0.0031734653748571873
+  },
+  {
+    "feature": "service_private",
+    "importance": 0.0028387042693793774
+  },
+  {
+    "feature": "rerror_rate",
+    "importance": 0.002791310427710414
+  },
+  {
+    "feature": "dst_host_srv_rerror_rate",
+    "importance": 0.002030350035056472
+  },
+  {
+    "feature": "duration",
+    "importance": 0.0014404451940208673
+  },
+  {
+    "feature": "hot",
+    "importance": 0.001242931350134313
+  },
+  {
+    "feature": "srv_rerror_rate",
+    "importance": 0.001018519513309002
+  },
+  {
+    "feature": "service_telnet",
+    "importance": 0.0007795382989570498
+  },
+  {
+    "feature": "num_file_creations",
+    "importance": 0.0005165804759599268
+  },
+  {
+    "feature": "num_shells",
+    "importance": 0.0005150557262822986
+  },
+  {
+    "feature": "src_bytes",
+    "importance": 0.00029728427762165666
+  },
+  {
+    "feature": "num_access_files",
+    "importance": 0.0002729463449213654
+  },
+  {
+    "feature": "num_root",
+    "importance": 0.00022733320656698197
+  },
+  {
+    "feature": "su_attempted",
+    "importance": 0.0001367082877550274
+  },
+  {
+    "feature": "urgent",
+    "importance": 0.0001109080039896071
+  },
+  {
+    "feature": "root_shell",
+    "importance": 7.340348383877426e-05
+  },
+  {
+    "feature": "land",
+    "importance": 5.1889837777707726e-05
+  },
+  {
+    "feature": "dst_bytes",
+    "importance": 4.295242979424074e-05
+  },
+  {
+    "feature": "num_compromised",
+    "importance": 4.003223148174584e-05
+  },
+  {
+    "feature": "is_host_login",
+    "importance": 1.0035803825303447e-05
+  },
+  {
+    "feature": "service_vmnet",
+    "importance": 0.0
+  },
+  {
+    "feature": "service_whois",
+    "importance": 0.0
+  },
+  {
+    "feature": "service_uucp",
+    "importance": 0.0
+  },
+  {
+    "feature": "service_urp_i",
+    "importance": 0.0
+  },
+  {
+    "feature": "service_urh_i",
+    "importance": 0.0
+  },
+  {
+    "feature": "service_uucp_path",
+    "importance": 0.0
+  },
+  {
+    "feature": "flag_REJ",
+    "importance": 0.0
+  },
+  {
+    "feature": "flag_OTH",
+    "importance": 0.0
+  },
+  {
+    "feature": "flag_S3",
+    "importance": 0.0
+  },
+  {
+    "feature": "flag_S2",
+    "importance": 0.0
+  },
+  {
+    "feature": "flag_RSTR",
+    "importance": 0.0
+  },
+  {
+    "feature": "flag_RSTOS0",
+    "importance": 0.0
+  },
+  {
+    "feature": "flag_S1",
+    "importance": 0.0
+  },
+  {
+    "feature": "flag_S0",
+    "importance": 0.0
+  },
+  {
+    "feature": "service_hostnames",
+    "importance": 0.0
+  },
+  {
+    "feature": "service_http",
+    "importance": 0.0
+  },
+  {
+    "feature": "service_http_2784",
+    "importance": 0.0
+  },
+  {
+    "feature": "service_http_443",
+    "importance": 0.0
+  },
+  {
+    "feature": "service_http_8001",
+    "importance": 0.0
+  },
+  {
+    "feature": "service_imap4",
+    "importance": 0.0
+  },
+  {
+    "feature": "service_iso_tsap",
+    "importance": 0.0
+  },
+  {
+    "feature": "service_klogin",
+    "importance": 0.0
+  },
+  {
+    "feature": "service_kshell",
+    "importance": 0.0
+  },
+  {
+    "feature": "service_ldap",
+    "importance": 0.0
+  },
+  {
+    "feature": "service_link",
+    "importance": 0.0
+  },
+  {
+    "feature": "service_login",
+    "importance": 0.0
+  },
+  {
+    "feature": "service_mtp",
+    "importance": 0.0
+  },
+  {
+    "feature": "service_name",
+    "importance": 0.0
+  },
+  {
+    "feature": "service_netbios_dgm",
+    "importance": 0.0
+  },
+  {
+    "feature": "service_netbios_ns",
+    "importance": 0.0
+  },
+  {
+    "feature": "service_netbios_ssn",
+    "importance": 0.0
+  },
+  {
+    "feature": "service_netstat",
+    "importance": 0.0
+  },
+  {
+    "feature": "service_nnsp",
+    "importance": 0.0
+  },
+  {
+    "feature": "service_nntp",
+    "importance": 0.0
+  },
+  {
+    "feature": "service_ntp_u",
+    "importance": 0.0
+  },
+  {
+    "feature": "service_other",
+    "importance": 0.0
+  },
+  {
+    "feature": "service_pm_dump",
+    "importance": 0.0
+  },
+  {
+    "feature": "service_pop_2",
+    "importance": 0.0
+  },
+  {
+    "feature": "service_printer",
+    "importance": 0.0
+  },
+  {
+    "feature": "service_red_i",
+    "importance": 0.0
+  },
+  {
+    "feature": "service_rje",
+    "importance": 0.0
+  },
+  {
+    "feature": "service_remote_job",
+    "importance": 0.0
+  },
+  {
+    "feature": "service_shell",
+    "importance": 0.0
+  },
+  {
+    "feature": "service_smtp",
+    "importance": 0.0
+  },
+  {
+    "feature": "service_ssh",
+    "importance": 0.0
+  },
+  {
+    "feature": "service_sql_net",
+    "importance": 0.0
+  },
+  {
+    "feature": "flag_SH",
+    "importance": 0.0
+  },
+  {
+    "feature": "flag_RSTO",
+    "importance": 0.0
+  },
+  {
+    "feature": "service_sunrpc",
+    "importance": 0.0
+  },
+  {
+    "feature": "service_supdup",
+    "importance": 0.0
+  },
+  {
+    "feature": "service_systat",
+    "importance": 0.0
+  },
+  {
+    "feature": "service_tftp_u",
+    "importance": 0.0
+  },
+  {
+    "feature": "service_tim_i",
+    "importance": 0.0
+  },
+  {
+    "feature": "service_time",
+    "importance": 0.0
+  },
+  {
+    "feature": "protocol_type_icmp",
+    "importance": 0.0
+  },
+  {
+    "feature": "service_courier",
+    "importance": 0.0
+  },
+  {
+    "feature": "service_auth",
+    "importance": 0.0
+  },
+  {
+    "feature": "service_bgp",
+    "importance": 0.0
+  },
+  {
+    "feature": "service_aol",
+    "importance": 0.0
+  },
+  {
+    "feature": "service_Z39_50",
+    "importance": 0.0
+  },
+  {
+    "feature": "service_X11",
+    "importance": 0.0
+  },
+  {
+    "feature": "service_csnet_ns",
+    "importance": 0.0
+  },
+  {
+    "feature": "service_ecr_i",
+    "importance": 0.0
+  },
+  {
+    "feature": "service_efs",
+    "importance": 0.0
+  },
+  {
+    "feature": "service_exec",
+    "importance": 0.0
+  },
+  {
+    "feature": "service_finger",
+    "importance": 0.0
+  },
+  {
+    "feature": "service_ftp",
+    "importance": 0.0
+  },
+  {
+    "feature": "service_gopher",
+    "importance": 0.0
+  },
+  {
+    "feature": "service_harvest",
+    "importance": 0.0
+  },
+  {
+    "feature": "service_IRC",
+    "importance": 0.0
+  },
+  {
+    "feature": "service_eco_i",
+    "importance": 0.0
+  },
+  {
+    "feature": "service_echo",
+    "importance": 0.0
+  },
+  {
+    "feature": "service_domain_u",
+    "importance": 0.0
+  },
+  {
+    "feature": "service_domain",
+    "importance": 0.0
+  },
+  {
+    "feature": "service_discard",
+    "importance": 0.0
+  },
+  {
+    "feature": "service_daytime",
+    "importance": 0.0
+  },
+  {
+    "feature": "service_ctf",
+    "importance": 0.0
+  },
+  {
+    "feature": "num_outbound_cmds",
+    "importance": 0.0
+  }
+]

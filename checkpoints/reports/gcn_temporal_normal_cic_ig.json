@@ -1,0 +1,314 @@
+[
+  {
+    "feature": "Init_Win_bytes_backward",
+    "importance": 0.08217181265354156
+  },
+  {
+    "feature": "Average Packet Size",
+    "importance": 0.04380772262811661
+  },
+  {
+    "feature": "Init_Win_bytes_forward",
+    "importance": 0.03662147745490074
+  },
+  {
+    "feature": "Avg Bwd Segment Size",
+    "importance": 0.03639165312051773
+  },
+  {
+    "feature": "Bwd Packet Length Mean",
+    "importance": 0.02977328561246395
+  },
+  {
+    "feature": "Destination Port",
+    "importance": 0.027974456548690796
+  },
+  {
+    "feature": "Min Packet Length",
+    "importance": 0.025225255638360977
+  },
+  {
+    "feature": "Packet Length Variance",
+    "importance": 0.024859588593244553
+  },
+  {
+    "feature": "Bwd Packet Length Std",
+    "importance": 0.021653873845934868
+  },
+  {
+    "feature": "Max Packet Length",
+    "importance": 0.020530881360173225
+  },
+  {
+    "feature": "Packet Length Std",
+    "importance": 0.01905282586812973
+  },
+  {
+    "feature": "Packet Length Mean",
+    "importance": 0.014805302023887634
+  },
+  {
+    "feature": "Bwd Packet Length Max",
+    "importance": 0.014234377071261406
+  },
+  {
+    "feature": "PSH Flag Count",
+    "importance": 0.014200849458575249
+  },
+  {
+    "feature": "min_seg_size_forward",
+    "importance": 0.013682576827704906
+  },
+  {
+    "feature": "Fwd Packet Length Max",
+    "importance": 0.013310106471180916
+  },
+  {
+    "feature": "Flow Duration",
+    "importance": 0.012680582702159882
+  },
+  {
+    "feature": "Avg Fwd Segment Size",
+    "importance": 0.011245395056903362
+  },
+  {
+    "feature": "Fwd Packet Length Std",
+    "importance": 0.0111094880849123
+  },
+  {
+    "feature": "ACK Flag Count",
+    "importance": 0.010049693286418915
+  },
+  {
+    "feature": "Fwd Header Length.1",
+    "importance": 0.009053099900484085
+  },
+  {
+    "feature": "Down/Up Ratio",
+    "importance": 0.008612843230366707
+  },
+  {
+    "feature": "Flow IAT Std",
+    "importance": 0.008370466530323029
+  },
+  {
+    "feature": "URG Flag Count",
+    "importance": 0.007964013144373894
+  },
+  {
+    "feature": "Subflow Fwd Bytes",
+    "importance": 0.007951680570840836
+  },
+  {
+    "feature": "Subflow Fwd Packets",
+    "importance": 0.00713517889380455
+  },
+  {
+    "feature": "Idle Mean",
+    "importance": 0.006945387925952673
+  },
+  {
+    "feature": "Bwd Packet Length Min",
+    "importance": 0.0068302033469080925
+  },
+  {
+    "feature": "Subflow Bwd Bytes",
+    "importance": 0.006742194294929504
+  },
+  {
+    "feature": "Bwd IAT Std",
+    "importance": 0.006095044314861298
+  },
+  {
+    "feature": "Total Length of Bwd Packets",
+    "importance": 0.006041449960321188
+  },
+  {
+    "feature": "Fwd IAT Total",
+    "importance": 0.005721672438085079
+  },
+  {
+    "feature": "Total Fwd Packets",
+    "importance": 0.005606397986412048
+  },
+  {
+    "feature": "Idle Min",
+    "importance": 0.005552281625568867
+  },
+  {
+    "feature": "Flow Packets/s",
+    "importance": 0.005483980756253004
+  },
+  {
+    "feature": "Fwd Packet Length Min",
+    "importance": 0.005262116435915232
+  },
+  {
+    "feature": "Fwd IAT Max",
+    "importance": 0.004975608550012112
+  },
+  {
+    "feature": "Flow IAT Mean",
+    "importance": 0.004522763192653656
+  },
+  {
+    "feature": "Fwd Packet Length Mean",
+    "importance": 0.0044259014539420605
+  },
+  {
+    "feature": "Subflow Bwd Packets",
+    "importance": 0.004077150486409664
+  },
+  {
+    "feature": "Active Mean",
+    "importance": 0.004026385024189949
+  },
+  {
+    "feature": "Active Std",
+    "importance": 0.004012294113636017
+  },
+  {
+    "feature": "Fwd IAT Std",
+    "importance": 0.003774027107283473
+  },
+  {
+    "feature": "Total Length of Fwd Packets",
+    "importance": 0.0037272912450134754
+  },
+  {
+    "feature": "Total Backward Packets",
+    "importance": 0.003314415691420436
+  },
+  {
+    "feature": "Idle Max",
+    "importance": 0.003086274256929755
+  },
+  {
+    "feature": "Active Max",
+    "importance": 0.003067176090553403
+  },
+  {
+    "feature": "Bwd IAT Total",
+    "importance": 0.0030643162317574024
+  },
+  {
+    "feature": "SYN Flag Count",
+    "importance": 0.00296243978664279
+  },
+  {
+    "feature": "Bwd Packets/s",
+    "importance": 0.002881553489714861
+  },
+  {
+    "feature": "Fwd PSH Flags",
+    "importance": 0.0026511545293033123
+  },
+  {
+    "feature": "Fwd Header Length",
+    "importance": 0.0025093366857618093
+  },
+  {
+    "feature": "Bwd IAT Max",
+    "importance": 0.0025070251431316137
+  },
+  {
+    "feature": "Fwd Packets/s",
+    "importance": 0.0025029261596500874
+  },
+  {
+    "feature": "Bwd IAT Min",
+    "importance": 0.002396031515672803
+  },
+  {
+    "feature": "Fwd IAT Mean",
+    "importance": 0.0023132525384426117
+  },
+  {
+    "feature": "act_data_pkt_fwd",
+    "importance": 0.002297057071700692
+  },
+  {
+    "feature": "Bwd IAT Mean",
+    "importance": 0.002276031766086817
+  },
+  {
+    "feature": "Active Min",
+    "importance": 0.0018038868438452482
+  },
+  {
+    "feature": "Flow IAT Max",
+    "importance": 0.0017916910583153367
+  },
+  {
+    "feature": "Fwd IAT Min",
+    "importance": 0.0017451874446123838
+  },
+  {
+    "feature": "FIN Flag Count",
+    "importance": 0.0013714733067899942
+  },
+  {
+    "feature": "Bwd Header Length",
+    "importance": 0.0013348780339583755
+  },
+  {
+    "feature": "Idle Std",
+    "importance": 0.0007175815990194678
+  },
+  {
+    "feature": "Flow Bytes/s",
+    "importance": 0.0006455463590100408
+  },
+  {
+    "feature": "Flow IAT Min",
+    "importance": 0.0004477551265154034
+  },
+  {
+    "feature": "RST Flag Count",
+    "importance": 0.00037960734334774315
+  },
+  {
+    "feature": "ECE Flag Count",
+    "importance": 0.0003323238925077021
+  },
+  {
+    "feature": "Fwd URG Flags",
+    "importance": 0.0
+  },
+  {
+    "feature": "CWE Flag Count",
+    "importance": 0.0
+  },
+  {
+    "feature": "Fwd Avg Packets/Bulk",
+    "importance": 0.0
+  },
+  {
+    "feature": "Bwd URG Flags",
+    "importance": 0.0
+  },
+  {
+    "feature": "Fwd Avg Bytes/Bulk",
+    "importance": 0.0
+  },
+  {
+    "feature": "Bwd Avg Bytes/Bulk",
+    "importance": 0.0
+  },
+  {
+    "feature": "Bwd Avg Packets/Bulk",
+    "importance": 0.0
+  },
+  {
+    "feature": "Bwd Avg Bulk Rate",
+    "importance": 0.0
+  },
+  {
+    "feature": "Fwd Avg Bulk Rate",
+    "importance": 0.0
+  },
+  {
+    "feature": "Bwd PSH Flags",
+    "importance": 0.0
+  }
+]

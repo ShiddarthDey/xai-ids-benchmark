@@ -1,0 +1,3004 @@
+{
+  "rf": {
+    "SHAP": {
+      "latency_ms": {
+        "mean": 4.8914,
+        "ci95": 0.11181,
+        "std": 0.04501,
+        "n_seeds": 3,
+        "per_seed": [
+          4.9332,
+          4.84375,
+          4.89725
+        ]
+      },
+      "stability_mean": {
+        "mean": 0.52174,
+        "ci95": 0.05965,
+        "std": 0.02401,
+        "n_seeds": 3,
+        "per_seed": [
+          0.51775,
+          0.49997,
+          0.5475
+        ]
+      },
+      "stability_std": {
+        "mean": 0.15296,
+        "ci95": 0.00105,
+        "std": 0.00042,
+        "n_seeds": 3,
+        "per_seed": [
+          0.15247,
+          0.15325,
+          0.15314
+        ]
+      },
+      "deletion_auc": {
+        "mean": 0.69736,
+        "ci95": 0.05242,
+        "std": 0.0211,
+        "n_seeds": 3,
+        "per_seed": [
+          0.68516,
+          0.72173,
+          0.6852
+        ]
+      },
+      "insertion_auc": {
+        "mean": 0.69946,
+        "ci95": 0.05366,
+        "std": 0.0216,
+        "n_seeds": 3,
+        "per_seed": [
+          0.69505,
+          0.72292,
+          0.6804
+        ]
+      },
+      "feasibility": {
+        "mean": -1.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 0,
+        "per_seed": [
+          -1.0,
+          -1.0,
+          -1.0
+        ]
+      },
+      "bypass_rate": {
+        "mean": 0.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "rank_agreement": {
+        "mean": -1.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 0,
+        "per_seed": [
+          -1.0,
+          -1.0,
+          -1.0
+        ]
+      },
+      "suppression_rate": {
+        "mean": 0.57518,
+        "ci95": 0.04767,
+        "std": 0.01919,
+        "n_seeds": 3,
+        "per_seed": [
+          0.55841,
+          0.57101,
+          0.59611
+        ]
+      },
+      "pred_preservation_rate": {
+        "mean": 1.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "Standard LIME": {
+      "latency_ms": {
+        "mean": 30.54037,
+        "ci95": 0.64837,
+        "std": 0.261,
+        "n_seeds": 3,
+        "per_seed": [
+          30.76896,
+          30.59617,
+          30.25598
+        ]
+      },
+      "stability_mean": {
+        "mean": 0.51899,
+        "ci95": 0.02615,
+        "std": 0.01053,
+        "n_seeds": 3,
+        "per_seed": [
+          0.52641,
+          0.50694,
+          0.52361
+        ]
+      },
+      "stability_std": {
+        "mean": 0.11714,
+        "ci95": 0.01253,
+        "std": 0.00504,
+        "n_seeds": 3,
+        "per_seed": [
+          0.11955,
+          0.12052,
+          0.11134
+        ]
+      },
+      "deletion_auc": {
+        "mean": 0.74837,
+        "ci95": 0.06166,
+        "std": 0.02482,
+        "n_seeds": 3,
+        "per_seed": [
+          0.74786,
+          0.77344,
+          0.7238
+        ]
+      },
+      "insertion_auc": {
+        "mean": 0.66355,
+        "ci95": 0.05301,
+        "std": 0.02134,
+        "n_seeds": 3,
+        "per_seed": [
+          0.64519,
+          0.68696,
+          0.6585
+        ]
+      },
+      "feasibility": {
+        "mean": 0.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bypass_rate": {
+        "mean": 0.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "rank_agreement": {
+        "mean": -0.55668,
+        "ci95": 0.01918,
+        "std": 0.00772,
+        "n_seeds": 3,
+        "per_seed": [
+          -0.55563,
+          -0.56487,
+          -0.54954
+        ]
+      },
+      "suppression_rate": {
+        "mean": 0.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "pred_preservation_rate": {
+        "mean": 1.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "Robust LIME (Covariance)": {
+      "latency_ms": {
+        "mean": 35.64722,
+        "ci95": 0.95951,
+        "std": 0.38626,
+        "n_seeds": 3,
+        "per_seed": [
+          35.55551,
+          35.31507,
+          36.07108
+        ]
+      },
+      "stability_mean": {
+        "mean": 0.38288,
+        "ci95": 0.04136,
+        "std": 0.01665,
+        "n_seeds": 3,
+        "per_seed": [
+          0.39251,
+          0.36366,
+          0.39249
+        ]
+      },
+      "stability_std": {
+        "mean": 0.11711,
+        "ci95": 0.00397,
+        "std": 0.0016,
+        "n_seeds": 3,
+        "per_seed": [
+          0.11726,
+          0.11863,
+          0.11545
+        ]
+      },
+      "deletion_auc": {
+        "mean": 0.78296,
+        "ci95": 0.06563,
+        "std": 0.02642,
+        "n_seeds": 3,
+        "per_seed": [
+          0.7766,
+          0.81198,
+          0.7603
+        ]
+      },
+      "insertion_auc": {
+        "mean": 0.65565,
+        "ci95": 0.03469,
+        "std": 0.01397,
+        "n_seeds": 3,
+        "per_seed": [
+          0.6455,
+          0.67158,
+          0.64989
+        ]
+      },
+      "feasibility": {
+        "mean": 0.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bypass_rate": {
+        "mean": 0.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "rank_agreement": {
+        "mean": -0.54916,
+        "ci95": 0.05787,
+        "std": 0.02329,
+        "n_seeds": 3,
+        "per_seed": [
+          -0.52335,
+          -0.56863,
+          -0.5555
+        ]
+      },
+      "suppression_rate": {
+        "mean": 0.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "pred_preservation_rate": {
+        "mean": 1.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "Robust LIME (Covariance-DCA)": {
+      "latency_ms": {
+        "mean": 37.31517,
+        "ci95": 0.15207,
+        "std": 0.06122,
+        "n_seeds": 3,
+        "per_seed": [
+          37.3303,
+          37.3674,
+          37.24781
+        ]
+      },
+      "stability_mean": {
+        "mean": 0.44484,
+        "ci95": 0.03726,
+        "std": 0.015,
+        "n_seeds": 3,
+        "per_seed": [
+          0.45827,
+          0.42865,
+          0.4476
+        ]
+      },
+      "stability_std": {
+        "mean": 0.12257,
+        "ci95": 0.00812,
+        "std": 0.00327,
+        "n_seeds": 3,
+        "per_seed": [
+          0.11945,
+          0.12597,
+          0.12229
+        ]
+      },
+      "deletion_auc": {
+        "mean": 0.7637,
+        "ci95": 0.05916,
+        "std": 0.02381,
+        "n_seeds": 3,
+        "per_seed": [
+          0.75754,
+          0.78999,
+          0.74357
+        ]
+      },
+      "insertion_auc": {
+        "mean": 0.6642,
+        "ci95": 0.04016,
+        "std": 0.01616,
+        "n_seeds": 3,
+        "per_seed": [
+          0.65208,
+          0.68255,
+          0.65797
+        ]
+      },
+      "feasibility": {
+        "mean": 1.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "bypass_rate": {
+        "mean": 0.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "rank_agreement": {
+        "mean": -0.51766,
+        "ci95": 0.07284,
+        "std": 0.02932,
+        "n_seeds": 3,
+        "per_seed": [
+          -0.48507,
+          -0.5419,
+          -0.52601
+        ]
+      },
+      "suppression_rate": {
+        "mean": 0.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "pred_preservation_rate": {
+        "mean": 1.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "Robust LIME (KNN)": {
+      "latency_ms": {
+        "mean": 41.74391,
+        "ci95": 22.98424,
+        "std": 9.2524,
+        "n_seeds": 3,
+        "per_seed": [
+          52.42763,
+          36.38084,
+          36.42325
+        ]
+      },
+      "stability_mean": {
+        "mean": -1.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 0,
+        "per_seed": [
+          -1.0,
+          -1.0,
+          -1.0
+        ]
+      },
+      "stability_std": {
+        "mean": -1.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 0,
+        "per_seed": [
+          -1.0,
+          -1.0,
+          -1.0
+        ]
+      },
+      "deletion_auc": {
+        "mean": 0.80503,
+        "ci95": 0.0698,
+        "std": 0.0281,
+        "n_seeds": 3,
+        "per_seed": [
+          0.82125,
+          0.82126,
+          0.77259
+        ]
+      },
+      "insertion_auc": {
+        "mean": 0.62111,
+        "ci95": 0.06463,
+        "std": 0.02602,
+        "n_seeds": 3,
+        "per_seed": [
+          0.59551,
+          0.64753,
+          0.62029
+        ]
+      },
+      "feasibility": {
+        "mean": 0.60237,
+        "ci95": 0.11042,
+        "std": 0.04445,
+        "n_seeds": 3,
+        "per_seed": [
+          0.5794,
+          0.6536,
+          0.5741
+        ]
+      },
+      "bypass_rate": {
+        "mean": 0.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "rank_agreement": {
+        "mean": -0.3143,
+        "ci95": 0.02133,
+        "std": 0.00859,
+        "n_seeds": 3,
+        "per_seed": [
+          -0.31123,
+          -0.30767,
+          -0.324
+        ]
+      },
+      "suppression_rate": {
+        "mean": 0.19667,
+        "ci95": 0.08724,
+        "std": 0.03512,
+        "n_seeds": 3,
+        "per_seed": [
+          0.16,
+          0.23,
+          0.2
+        ]
+      },
+      "pred_preservation_rate": {
+        "mean": 1.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "Robust LIME (KNN-DCA)": {
+      "latency_ms": {
+        "mean": 39.65451,
+        "ci95": 0.18341,
+        "std": 0.07383,
+        "n_seeds": 3,
+        "per_seed": [
+          39.56935,
+          39.69357,
+          39.7006
+        ]
+      },
+      "stability_mean": {
+        "mean": -1.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 0,
+        "per_seed": [
+          -1.0,
+          -1.0,
+          -1.0
+        ]
+      },
+      "stability_std": {
+        "mean": -1.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 0,
+        "per_seed": [
+          -1.0,
+          -1.0,
+          -1.0
+        ]
+      },
+      "deletion_auc": {
+        "mean": 0.78803,
+        "ci95": 0.07215,
+        "std": 0.02904,
+        "n_seeds": 3,
+        "per_seed": [
+          0.79851,
+          0.81038,
+          0.7552
+        ]
+      },
+      "insertion_auc": {
+        "mean": 0.63453,
+        "ci95": 0.04827,
+        "std": 0.01943,
+        "n_seeds": 3,
+        "per_seed": [
+          0.61629,
+          0.65497,
+          0.63234
+        ]
+      },
+      "feasibility": {
+        "mean": 1.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "bypass_rate": {
+        "mean": 0.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "rank_agreement": {
+        "mean": -0.36196,
+        "ci95": 0.05917,
+        "std": 0.02382,
+        "n_seeds": 3,
+        "per_seed": [
+          -0.38945,
+          -0.34893,
+          -0.34749
+        ]
+      },
+      "suppression_rate": {
+        "mean": 0.2,
+        "ci95": 0.11384,
+        "std": 0.04583,
+        "n_seeds": 3,
+        "per_seed": [
+          0.16,
+          0.25,
+          0.19
+        ]
+      },
+      "pred_preservation_rate": {
+        "mean": 1.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  },
+  "lstm": {
+    "Standard LIME": {
+      "latency_ms": {
+        "mean": 3.86117,
+        "ci95": 0.14719,
+        "std": 0.05925,
+        "n_seeds": 3,
+        "per_seed": [
+          3.91642,
+          3.7986,
+          3.86851
+        ]
+      },
+      "stability_mean": {
+        "mean": 0.88829,
+        "ci95": 0.01737,
+        "std": 0.00699,
+        "n_seeds": 3,
+        "per_seed": [
+          0.89545,
+          0.88796,
+          0.88147
+        ]
+      },
+      "stability_std": {
+        "mean": 0.03694,
+        "ci95": 0.00277,
+        "std": 0.00112,
+        "n_seeds": 3,
+        "per_seed": [
+          0.03591,
+          0.03679,
+          0.03813
+        ]
+      },
+      "deletion_auc": {
+        "mean": 0.88086,
+        "ci95": 0.01678,
+        "std": 0.00675,
+        "n_seeds": 3,
+        "per_seed": [
+          0.88227,
+          0.88679,
+          0.87351
+        ]
+      },
+      "insertion_auc": {
+        "mean": 0.6811,
+        "ci95": 0.09599,
+        "std": 0.03864,
+        "n_seeds": 3,
+        "per_seed": [
+          0.69597,
+          0.71009,
+          0.63724
+        ]
+      },
+      "feasibility": {
+        "mean": 0.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bypass_rate": {
+        "mean": 0.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "rank_agreement": {
+        "mean": -0.38796,
+        "ci95": 0.05808,
+        "std": 0.18161,
+        "n": 40
+      },
+      "suppression_rate": {
+        "mean": 0.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "pred_preservation_rate": {
+        "mean": 1.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "Robust LIME (Covariance)": {
+      "latency_ms": {
+        "mean": 9.54692,
+        "ci95": 0.0422,
+        "std": 0.01699,
+        "n_seeds": 3,
+        "per_seed": [
+          9.53177,
+          9.56528,
+          9.5437
+        ]
+      },
+      "stability_mean": {
+        "mean": 0.35615,
+        "ci95": 0.02432,
+        "std": 0.00979,
+        "n_seeds": 3,
+        "per_seed": [
+          0.36645,
+          0.34696,
+          0.35503
+        ]
+      },
+      "stability_std": {
+        "mean": 0.12957,
+        "ci95": 0.00876,
+        "std": 0.00353,
+        "n_seeds": 3,
+        "per_seed": [
+          0.12886,
+          0.1334,
+          0.12645
+        ]
+      },
+      "deletion_auc": {
+        "mean": 0.88868,
+        "ci95": 0.01228,
+        "std": 0.00494,
+        "n_seeds": 3,
+        "per_seed": [
+          0.8915,
+          0.89157,
+          0.88297
+        ]
+      },
+      "insertion_auc": {
+        "mean": 0.67964,
+        "ci95": 0.11294,
+        "std": 0.04546,
+        "n_seeds": 3,
+        "per_seed": [
+          0.69364,
+          0.71646,
+          0.62882
+        ]
+      },
+      "feasibility": {
+        "mean": 0.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bypass_rate": {
+        "mean": 0.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "rank_agreement": {
+        "mean": -0.50504,
+        "ci95": 0.06126,
+        "std": 0.19154,
+        "n": 40
+      },
+      "suppression_rate": {
+        "mean": 0.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "pred_preservation_rate": {
+        "mean": 1.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "Robust LIME (Covariance-DCA)": {
+      "latency_ms": {
+        "mean": 12.60384,
+        "ci95": 0.26575,
+        "std": 0.10698,
+        "n_seeds": 3,
+        "per_seed": [
+          12.49615,
+          12.60526,
+          12.71009
+        ]
+      },
+      "stability_mean": {
+        "mean": 0.53853,
+        "ci95": 0.04111,
+        "std": 0.01655,
+        "n_seeds": 3,
+        "per_seed": [
+          0.55553,
+          0.52248,
+          0.53759
+        ]
+      },
+      "stability_std": {
+        "mean": 0.1254,
+        "ci95": 0.00508,
+        "std": 0.00205,
+        "n_seeds": 3,
+        "per_seed": [
+          0.12565,
+          0.12731,
+          0.12324
+        ]
+      },
+      "deletion_auc": {
+        "mean": 0.8784,
+        "ci95": 0.01932,
+        "std": 0.00778,
+        "n_seeds": 3,
+        "per_seed": [
+          0.88628,
+          0.87818,
+          0.87073
+        ]
+      },
+      "insertion_auc": {
+        "mean": 0.71597,
+        "ci95": 0.11497,
+        "std": 0.04628,
+        "n_seeds": 3,
+        "per_seed": [
+          0.72228,
+          0.75877,
+          0.66685
+        ]
+      },
+      "feasibility": {
+        "mean": 1.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "bypass_rate": {
+        "mean": 0.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "rank_agreement": {
+        "mean": -0.39271,
+        "ci95": 0.06558,
+        "std": 0.20505,
+        "n": 40
+      },
+      "suppression_rate": {
+        "mean": 0.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "pred_preservation_rate": {
+        "mean": 1.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "Robust LIME (KNN)": {
+      "latency_ms": {
+        "mean": 10.14797,
+        "ci95": 0.13919,
+        "std": 0.05603,
+        "n_seeds": 3,
+        "per_seed": [
+          10.18731,
+          10.17277,
+          10.08381
+        ]
+      },
+      "stability_mean": {
+        "mean": -1.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 0,
+        "per_seed": [
+          -1.0,
+          -1.0,
+          -1.0
+        ]
+      },
+      "stability_std": {
+        "mean": -1.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 0,
+        "per_seed": [
+          -1.0,
+          -1.0,
+          -1.0
+        ]
+      },
+      "deletion_auc": {
+        "mean": 0.84068,
+        "ci95": 0.08139,
+        "std": 0.03276,
+        "n_seeds": 3,
+        "per_seed": [
+          0.87776,
+          0.82864,
+          0.81564
+        ]
+      },
+      "insertion_auc": {
+        "mean": 0.72324,
+        "ci95": 0.06652,
+        "std": 0.02678,
+        "n_seeds": 3,
+        "per_seed": [
+          0.71361,
+          0.7535,
+          0.7026
+        ]
+      },
+      "feasibility": {
+        "mean": 0.60163,
+        "ci95": 0.11541,
+        "std": 0.04646,
+        "n_seeds": 3,
+        "per_seed": [
+          0.5774,
+          0.6552,
+          0.5723
+        ]
+      },
+      "bypass_rate": {
+        "mean": 0.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "rank_agreement": {
+        "mean": -0.31591,
+        "ci95": 0.09444,
+        "std": 0.29529,
+        "n": 40
+      },
+      "suppression_rate": {
+        "mean": 0.23333,
+        "ci95": 0.08724,
+        "std": 0.03512,
+        "n_seeds": 3,
+        "per_seed": [
+          0.2,
+          0.27,
+          0.23
+        ]
+      },
+      "pred_preservation_rate": {
+        "mean": 1.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "Robust LIME (KNN-DCA)": {
+      "latency_ms": {
+        "mean": 13.78408,
+        "ci95": 0.05705,
+        "std": 0.02296,
+        "n_seeds": 3,
+        "per_seed": [
+          13.77735,
+          13.76523,
+          13.80965
+        ]
+      },
+      "stability_mean": {
+        "mean": -1.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 0,
+        "per_seed": [
+          -1.0,
+          -1.0,
+          -1.0
+        ]
+      },
+      "stability_std": {
+        "mean": -1.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 0,
+        "per_seed": [
+          -1.0,
+          -1.0,
+          -1.0
+        ]
+      },
+      "deletion_auc": {
+        "mean": 0.83672,
+        "ci95": 0.07473,
+        "std": 0.03008,
+        "n_seeds": 3,
+        "per_seed": [
+          0.87018,
+          0.82807,
+          0.81192
+        ]
+      },
+      "insertion_auc": {
+        "mean": 0.75644,
+        "ci95": 0.05794,
+        "std": 0.02332,
+        "n_seeds": 3,
+        "per_seed": [
+          0.74339,
+          0.78337,
+          0.74256
+        ]
+      },
+      "feasibility": {
+        "mean": 1.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "bypass_rate": {
+        "mean": 0.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "rank_agreement": {
+        "mean": -0.37856,
+        "ci95": 0.08419,
+        "std": 0.26324,
+        "n": 40
+      },
+      "suppression_rate": {
+        "mean": 0.25333,
+        "ci95": 0.07985,
+        "std": 0.03215,
+        "n_seeds": 3,
+        "per_seed": [
+          0.24,
+          0.29,
+          0.23
+        ]
+      },
+      "pred_preservation_rate": {
+        "mean": 1.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "Integrated Gradients": {
+      "latency_ms": {
+        "mean": 24.5913,
+        "ci95": 0.59374,
+        "std": 0.23901,
+        "n_seeds": 3,
+        "per_seed": [
+          24.86348,
+          24.41562,
+          24.49482
+        ]
+      },
+      "stability_mean": {
+        "mean": 0.99775,
+        "ci95": 0.00017,
+        "std": 7e-05,
+        "n_seeds": 3,
+        "per_seed": [
+          0.99777,
+          0.99768,
+          0.99781
+        ]
+      },
+      "stability_std": {
+        "mean": 0.00076,
+        "ci95": 0.00011,
+        "std": 5e-05,
+        "n_seeds": 3,
+        "per_seed": [
+          0.00073,
+          0.00082,
+          0.00074
+        ]
+      },
+      "deletion_auc": {
+        "mean": 0.75127,
+        "ci95": 0.04727,
+        "std": 0.01903,
+        "n_seeds": 3,
+        "per_seed": [
+          0.77008,
+          0.7517,
+          0.73202
+        ]
+      },
+      "insertion_auc": {
+        "mean": 0.86236,
+        "ci95": 0.03092,
+        "std": 0.01245,
+        "n_seeds": 3,
+        "per_seed": [
+          0.85732,
+          0.87653,
+          0.85322
+        ]
+      },
+      "feasibility": {
+        "mean": -1.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 0,
+        "per_seed": [
+          -1.0,
+          -1.0,
+          -1.0
+        ]
+      },
+      "bypass_rate": {
+        "mean": 0.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "rank_agreement": {
+        "mean": 0.53243,
+        "ci95": 0.07244,
+        "std": 0.22652,
+        "n": 40
+      },
+      "suppression_rate": {
+        "mean": 0.5682,
+        "ci95": 0.016,
+        "std": 0.00644,
+        "n_seeds": 3,
+        "per_seed": [
+          0.57084,
+          0.56086,
+          0.5729
+        ]
+      },
+      "pred_preservation_rate": {
+        "mean": 1.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "SHAP": {
+      "latency_ms": {
+        "mean": 1448.70757,
+        "ci95": 164.16063,
+        "std": 132.21019,
+        "n_seeds": 5,
+        "per_seed": [
+          1229.02485,
+          1422.78093,
+          1551.99671,
+          1510.13941,
+          1529.59595
+        ]
+      },
+      "stability_mean": {
+        "mean": 0.94415,
+        "ci95": 0.00451,
+        "std": 0.00363,
+        "n_seeds": 5,
+        "per_seed": [
+          0.94235,
+          0.94517,
+          0.94099,
+          0.95004,
+          0.9422
+        ]
+      },
+      "stability_std": {
+        "mean": 0.02574,
+        "ci95": 0.00155,
+        "std": 0.00125,
+        "n_seeds": 5,
+        "per_seed": [
+          0.02756,
+          0.02543,
+          0.02614,
+          0.02413,
+          0.02543
+        ]
+      },
+      "deletion_auc": {
+        "mean": 0.5862,
+        "ci95": 0.04079,
+        "std": 0.03285,
+        "n_seeds": 5,
+        "per_seed": [
+          0.6406,
+          0.59285,
+          0.57063,
+          0.55918,
+          0.56775
+        ]
+      },
+      "insertion_auc": {
+        "mean": 0.90735,
+        "ci95": 0.00291,
+        "std": 0.00235,
+        "n_seeds": 5,
+        "per_seed": [
+          0.90658,
+          0.90358,
+          0.90871,
+          0.90932,
+          0.90856
+        ]
+      },
+      "feasibility": {
+        "mean": -1.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 0,
+        "per_seed": [
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0
+        ]
+      },
+      "bypass_rate": {
+        "mean": 0.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 5,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "rank_agreement": {
+        "mean": -1.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 0,
+        "per_seed": [
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0
+        ]
+      },
+      "suppression_rate": {
+        "mean": 0.001,
+        "ci95": 0.00278,
+        "std": 0.00224,
+        "n_seeds": 5,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0,
+          0.005,
+          0.0
+        ]
+      },
+      "pred_preservation_rate": {
+        "mean": 1.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 5,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  },
+  "gcn_service": {
+    "Standard LIME": {
+      "latency_ms": {
+        "mean": 2.39679,
+        "ci95": 0.18777,
+        "std": 0.07559,
+        "n_seeds": 3,
+        "per_seed": [
+          2.48404,
+          2.35519,
+          2.35114
+        ]
+      },
+      "stability_mean": {
+        "mean": 0.64858,
+        "ci95": 0.10346,
+        "std": 0.04165,
+        "n_seeds": 3,
+        "per_seed": [
+          0.61683,
+          0.69573,
+          0.63316
+        ]
+      },
+      "stability_std": {
+        "mean": 0.10344,
+        "ci95": 0.05647,
+        "std": 0.02273,
+        "n_seeds": 3,
+        "per_seed": [
+          0.12525,
+          0.07989,
+          0.10517
+        ]
+      },
+      "deletion_auc": {
+        "mean": 0.82829,
+        "ci95": 0.05481,
+        "std": 0.02206,
+        "n_seeds": 3,
+        "per_seed": [
+          0.84284,
+          0.83911,
+          0.8029
+        ]
+      },
+      "insertion_auc": {
+        "mean": 0.57869,
+        "ci95": 0.05003,
+        "std": 0.02014,
+        "n_seeds": 3,
+        "per_seed": [
+          0.58539,
+          0.59462,
+          0.55605
+        ]
+      },
+      "feasibility": {
+        "mean": 0.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bypass_rate": {
+        "mean": 0.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "rank_agreement": {
+        "mean": -0.35422,
+        "ci95": 0.07518,
+        "std": 0.23507,
+        "n": 40
+      },
+      "suppression_rate": {
+        "mean": 0.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "pred_preservation_rate": {
+        "mean": 1.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "Robust LIME (Covariance)": {
+      "latency_ms": {
+        "mean": 7.98409,
+        "ci95": 0.16853,
+        "std": 0.06784,
+        "n_seeds": 3,
+        "per_seed": [
+          7.93547,
+          7.95519,
+          8.06159
+        ]
+      },
+      "stability_mean": {
+        "mean": 0.82467,
+        "ci95": 0.09933,
+        "std": 0.03999,
+        "n_seeds": 3,
+        "per_seed": [
+          0.78723,
+          0.86679,
+          0.81999
+        ]
+      },
+      "stability_std": {
+        "mean": 0.07703,
+        "ci95": 0.04536,
+        "std": 0.01826,
+        "n_seeds": 3,
+        "per_seed": [
+          0.09661,
+          0.06048,
+          0.07399
+        ]
+      },
+      "deletion_auc": {
+        "mean": 0.8486,
+        "ci95": 0.07034,
+        "std": 0.02831,
+        "n_seeds": 3,
+        "per_seed": [
+          0.87302,
+          0.85521,
+          0.81756
+        ]
+      },
+      "insertion_auc": {
+        "mean": 0.55322,
+        "ci95": 0.04669,
+        "std": 0.0188,
+        "n_seeds": 3,
+        "per_seed": [
+          0.55304,
+          0.5721,
+          0.53451
+        ]
+      },
+      "feasibility": {
+        "mean": 0.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bypass_rate": {
+        "mean": 0.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "rank_agreement": {
+        "mean": -0.45832,
+        "ci95": 0.05453,
+        "std": 0.17051,
+        "n": 40
+      },
+      "suppression_rate": {
+        "mean": 0.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "pred_preservation_rate": {
+        "mean": 1.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "Robust LIME (Covariance-DCA)": {
+      "latency_ms": {
+        "mean": 11.05204,
+        "ci95": 0.17398,
+        "std": 0.07004,
+        "n_seeds": 3,
+        "per_seed": [
+          11.01806,
+          11.13259,
+          11.00549
+        ]
+      },
+      "stability_mean": {
+        "mean": 0.94168,
+        "ci95": 0.00147,
+        "std": 0.00059,
+        "n_seeds": 3,
+        "per_seed": [
+          0.94206,
+          0.94199,
+          0.941
+        ]
+      },
+      "stability_std": {
+        "mean": 0.03192,
+        "ci95": 0.00343,
+        "std": 0.00138,
+        "n_seeds": 3,
+        "per_seed": [
+          0.03039,
+          0.03308,
+          0.03228
+        ]
+      },
+      "deletion_auc": {
+        "mean": 0.76,
+        "ci95": 0.03324,
+        "std": 0.01338,
+        "n_seeds": 3,
+        "per_seed": [
+          0.76365,
+          0.77118,
+          0.74518
+        ]
+      },
+      "insertion_auc": {
+        "mean": 0.68216,
+        "ci95": 0.08346,
+        "std": 0.0336,
+        "n_seeds": 3,
+        "per_seed": [
+          0.70715,
+          0.69537,
+          0.64396
+        ]
+      },
+      "feasibility": {
+        "mean": 1.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "bypass_rate": {
+        "mean": 0.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "rank_agreement": {
+        "mean": -0.16886,
+        "ci95": 0.08703,
+        "std": 0.27213,
+        "n": 40
+      },
+      "suppression_rate": {
+        "mean": 0.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "pred_preservation_rate": {
+        "mean": 1.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "Robust LIME (KNN)": {
+      "latency_ms": {
+        "mean": 8.47758,
+        "ci95": 0.14963,
+        "std": 0.06024,
+        "n_seeds": 3,
+        "per_seed": [
+          8.52575,
+          8.49695,
+          8.41004
+        ]
+      },
+      "stability_mean": {
+        "mean": -1.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 0,
+        "per_seed": [
+          -1.0,
+          -1.0,
+          -1.0
+        ]
+      },
+      "stability_std": {
+        "mean": -1.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 0,
+        "per_seed": [
+          -1.0,
+          -1.0,
+          -1.0
+        ]
+      },
+      "deletion_auc": {
+        "mean": 0.81441,
+        "ci95": 0.09638,
+        "std": 0.0388,
+        "n_seeds": 3,
+        "per_seed": [
+          0.84716,
+          0.82451,
+          0.77156
+        ]
+      },
+      "insertion_auc": {
+        "mean": 0.56584,
+        "ci95": 0.00997,
+        "std": 0.00401,
+        "n_seeds": 3,
+        "per_seed": [
+          0.56611,
+          0.5617,
+          0.56971
+        ]
+      },
+      "feasibility": {
+        "mean": 0.60277,
+        "ci95": 0.10697,
+        "std": 0.04306,
+        "n_seeds": 3,
+        "per_seed": [
+          0.5805,
+          0.6524,
+          0.5754
+        ]
+      },
+      "bypass_rate": {
+        "mean": 0.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "rank_agreement": {
+        "mean": -0.26386,
+        "ci95": 0.10272,
+        "std": 0.3212,
+        "n": 40
+      },
+      "suppression_rate": {
+        "mean": 0.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "pred_preservation_rate": {
+        "mean": 1.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "Robust LIME (KNN-DCA)": {
+      "latency_ms": {
+        "mean": 12.18722,
+        "ci95": 0.18579,
+        "std": 0.07479,
+        "n_seeds": 3,
+        "per_seed": [
+          12.10298,
+          12.21283,
+          12.24583
+        ]
+      },
+      "stability_mean": {
+        "mean": -1.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 0,
+        "per_seed": [
+          -1.0,
+          -1.0,
+          -1.0
+        ]
+      },
+      "stability_std": {
+        "mean": -1.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 0,
+        "per_seed": [
+          -1.0,
+          -1.0,
+          -1.0
+        ]
+      },
+      "deletion_auc": {
+        "mean": 0.80171,
+        "ci95": 0.10405,
+        "std": 0.04188,
+        "n_seeds": 3,
+        "per_seed": [
+          0.83891,
+          0.80989,
+          0.75634
+        ]
+      },
+      "insertion_auc": {
+        "mean": 0.58623,
+        "ci95": 0.02111,
+        "std": 0.0085,
+        "n_seeds": 3,
+        "per_seed": [
+          0.58126,
+          0.59604,
+          0.5814
+        ]
+      },
+      "feasibility": {
+        "mean": 1.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "bypass_rate": {
+        "mean": 0.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "rank_agreement": {
+        "mean": -0.47307,
+        "ci95": 0.09856,
+        "std": 0.30819,
+        "n": 40
+      },
+      "suppression_rate": {
+        "mean": 0.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "pred_preservation_rate": {
+        "mean": 1.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "Integrated Gradients": {
+      "latency_ms": {
+        "mean": 4.99909,
+        "ci95": 0.252,
+        "std": 0.10144,
+        "n_seeds": 3,
+        "per_seed": [
+          4.99312,
+          5.10338,
+          4.90076
+        ]
+      },
+      "stability_mean": {
+        "mean": 0.99753,
+        "ci95": 0.00032,
+        "std": 0.00013,
+        "n_seeds": 3,
+        "per_seed": [
+          0.99743,
+          0.99748,
+          0.99767
+        ]
+      },
+      "stability_std": {
+        "mean": 0.00076,
+        "ci95": 0.00011,
+        "std": 4e-05,
+        "n_seeds": 3,
+        "per_seed": [
+          0.00076,
+          0.00081,
+          0.00072
+        ]
+      },
+      "deletion_auc": {
+        "mean": 0.60993,
+        "ci95": 0.09409,
+        "std": 0.03788,
+        "n_seeds": 3,
+        "per_seed": [
+          0.64121,
+          0.62077,
+          0.56782
+        ]
+      },
+      "insertion_auc": {
+        "mean": 0.78,
+        "ci95": 0.01867,
+        "std": 0.00752,
+        "n_seeds": 3,
+        "per_seed": [
+          0.78157,
+          0.78661,
+          0.77182
+        ]
+      },
+      "feasibility": {
+        "mean": -1.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 0,
+        "per_seed": [
+          -1.0,
+          -1.0,
+          -1.0
+        ]
+      },
+      "bypass_rate": {
+        "mean": 0.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "rank_agreement": {
+        "mean": 0.08007,
+        "ci95": 0.08091,
+        "std": 0.25298,
+        "n": 40
+      },
+      "suppression_rate": {
+        "mean": 0.56999,
+        "ci95": 0.02627,
+        "std": 0.01057,
+        "n_seeds": 3,
+        "per_seed": [
+          0.58207,
+          0.56549,
+          0.56241
+        ]
+      },
+      "pred_preservation_rate": {
+        "mean": 1.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "SHAP": {
+      "latency_ms": {
+        "mean": 532.12608,
+        "ci95": 27.07562,
+        "std": 21.80591,
+        "n_seeds": 5,
+        "per_seed": [
+          558.38938,
+          535.2371,
+          533.48985,
+          535.83947,
+          497.67462
+        ]
+      },
+      "stability_mean": {
+        "mean": 0.96035,
+        "ci95": 0.00505,
+        "std": 0.00407,
+        "n_seeds": 5,
+        "per_seed": [
+          0.96198,
+          0.9638,
+          0.96168,
+          0.96098,
+          0.95331
+        ]
+      },
+      "stability_std": {
+        "mean": 0.01229,
+        "ci95": 0.00079,
+        "std": 0.00064,
+        "n_seeds": 5,
+        "per_seed": [
+          0.01163,
+          0.01249,
+          0.01182,
+          0.01226,
+          0.01325
+        ]
+      },
+      "deletion_auc": {
+        "mean": 0.59574,
+        "ci95": 0.02893,
+        "std": 0.0233,
+        "n_seeds": 5,
+        "per_seed": [
+          0.63123,
+          0.60646,
+          0.58476,
+          0.57282,
+          0.58341
+        ]
+      },
+      "insertion_auc": {
+        "mean": 0.78189,
+        "ci95": 0.01463,
+        "std": 0.01178,
+        "n_seeds": 5,
+        "per_seed": [
+          0.78994,
+          0.78558,
+          0.7626,
+          0.79184,
+          0.77949
+        ]
+      },
+      "feasibility": {
+        "mean": -1.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 0,
+        "per_seed": [
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0
+        ]
+      },
+      "bypass_rate": {
+        "mean": 0.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 5,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "rank_agreement": {
+        "mean": -1.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 0,
+        "per_seed": [
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0
+        ]
+      },
+      "suppression_rate": {
+        "mean": 0.016,
+        "ci95": 0.00809,
+        "std": 0.00652,
+        "n_seeds": 5,
+        "per_seed": [
+          0.02,
+          0.02,
+          0.015,
+          0.005,
+          0.02
+        ]
+      },
+      "pred_preservation_rate": {
+        "mean": 1.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 5,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  },
+  "gcn_temporal": {
+    "Standard LIME": {
+      "latency_ms": {
+        "mean": 2.40366,
+        "ci95": 0.14382,
+        "std": 0.05789,
+        "n_seeds": 3,
+        "per_seed": [
+          2.41661,
+          2.45398,
+          2.34039
+        ]
+      },
+      "stability_mean": {
+        "mean": 0.11311,
+        "ci95": 0.00812,
+        "std": 0.00327,
+        "n_seeds": 3,
+        "per_seed": [
+          0.11142,
+          0.11104,
+          0.11688
+        ]
+      },
+      "stability_std": {
+        "mean": 0.15726,
+        "ci95": 0.00578,
+        "std": 0.00232,
+        "n_seeds": 3,
+        "per_seed": [
+          0.15993,
+          0.15567,
+          0.15617
+        ]
+      },
+      "deletion_auc": {
+        "mean": 0.80221,
+        "ci95": 0.03495,
+        "std": 0.01407,
+        "n_seeds": 3,
+        "per_seed": [
+          0.80295,
+          0.81589,
+          0.78779
+        ]
+      },
+      "insertion_auc": {
+        "mean": 0.57256,
+        "ci95": 0.06393,
+        "std": 0.02574,
+        "n_seeds": 3,
+        "per_seed": [
+          0.5982,
+          0.57277,
+          0.54673
+        ]
+      },
+      "feasibility": {
+        "mean": 0.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bypass_rate": {
+        "mean": 0.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "rank_agreement": {
+        "mean": -0.40939,
+        "ci95": 0.08045,
+        "std": 0.25154,
+        "n": 40
+      },
+      "suppression_rate": {
+        "mean": 0.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "pred_preservation_rate": {
+        "mean": 1.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "Robust LIME (Covariance)": {
+      "latency_ms": {
+        "mean": 8.09909,
+        "ci95": 0.30685,
+        "std": 0.12352,
+        "n_seeds": 3,
+        "per_seed": [
+          8.03008,
+          8.2417,
+          8.02549
+        ]
+      },
+      "stability_mean": {
+        "mean": 0.05556,
+        "ci95": 0.0157,
+        "std": 0.00632,
+        "n_seeds": 3,
+        "per_seed": [
+          0.05537,
+          0.04934,
+          0.06197
+        ]
+      },
+      "stability_std": {
+        "mean": 0.15414,
+        "ci95": 0.01263,
+        "std": 0.00508,
+        "n_seeds": 3,
+        "per_seed": [
+          0.14913,
+          0.15399,
+          0.1593
+        ]
+      },
+      "deletion_auc": {
+        "mean": 0.8214,
+        "ci95": 0.05619,
+        "std": 0.02262,
+        "n_seeds": 3,
+        "per_seed": [
+          0.83391,
+          0.835,
+          0.79529
+        ]
+      },
+      "insertion_auc": {
+        "mean": 0.52589,
+        "ci95": 0.03784,
+        "std": 0.01523,
+        "n_seeds": 3,
+        "per_seed": [
+          0.52623,
+          0.54096,
+          0.5105
+        ]
+      },
+      "feasibility": {
+        "mean": 0.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bypass_rate": {
+        "mean": 0.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "rank_agreement": {
+        "mean": -0.60495,
+        "ci95": 0.05591,
+        "std": 0.17482,
+        "n": 40
+      },
+      "suppression_rate": {
+        "mean": 0.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "pred_preservation_rate": {
+        "mean": 1.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "Robust LIME (Covariance-DCA)": {
+      "latency_ms": {
+        "mean": 11.10281,
+        "ci95": 0.3558,
+        "std": 0.14323,
+        "n_seeds": 3,
+        "per_seed": [
+          11.14032,
+          10.94456,
+          11.22355
+        ]
+      },
+      "stability_mean": {
+        "mean": 0.12042,
+        "ci95": 0.01719,
+        "std": 0.00692,
+        "n_seeds": 3,
+        "per_seed": [
+          0.12172,
+          0.11294,
+          0.1266
+        ]
+      },
+      "stability_std": {
+        "mean": 0.20526,
+        "ci95": 0.00115,
+        "std": 0.00046,
+        "n_seeds": 3,
+        "per_seed": [
+          0.2049,
+          0.20509,
+          0.20578
+        ]
+      },
+      "deletion_auc": {
+        "mean": 0.77889,
+        "ci95": 0.06553,
+        "std": 0.02638,
+        "n_seeds": 3,
+        "per_seed": [
+          0.78801,
+          0.79949,
+          0.74916
+        ]
+      },
+      "insertion_auc": {
+        "mean": 0.60523,
+        "ci95": 0.04042,
+        "std": 0.01627,
+        "n_seeds": 3,
+        "per_seed": [
+          0.62133,
+          0.60557,
+          0.5888
+        ]
+      },
+      "feasibility": {
+        "mean": 1.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "bypass_rate": {
+        "mean": 0.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "rank_agreement": {
+        "mean": -0.35119,
+        "ci95": 0.09279,
+        "std": 0.29012,
+        "n": 40
+      },
+      "suppression_rate": {
+        "mean": 0.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "pred_preservation_rate": {
+        "mean": 1.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "Robust LIME (KNN)": {
+      "latency_ms": {
+        "mean": 8.49491,
+        "ci95": 0.07412,
+        "std": 0.02984,
+        "n_seeds": 3,
+        "per_seed": [
+          8.52788,
+          8.48706,
+          8.46978
+        ]
+      },
+      "stability_mean": {
+        "mean": -1.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 0,
+        "per_seed": [
+          -1.0,
+          -1.0,
+          -1.0
+        ]
+      },
+      "stability_std": {
+        "mean": -1.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 0,
+        "per_seed": [
+          -1.0,
+          -1.0,
+          -1.0
+        ]
+      },
+      "deletion_auc": {
+        "mean": 0.76764,
+        "ci95": 0.08181,
+        "std": 0.03293,
+        "n_seeds": 3,
+        "per_seed": [
+          0.80127,
+          0.76621,
+          0.73545
+        ]
+      },
+      "insertion_auc": {
+        "mean": 0.58542,
+        "ci95": 0.03686,
+        "std": 0.01484,
+        "n_seeds": 3,
+        "per_seed": [
+          0.57776,
+          0.60252,
+          0.57598
+        ]
+      },
+      "feasibility": {
+        "mean": 0.60053,
+        "ci95": 0.11782,
+        "std": 0.04743,
+        "n_seeds": 3,
+        "per_seed": [
+          0.5773,
+          0.6551,
+          0.5692
+        ]
+      },
+      "bypass_rate": {
+        "mean": 0.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "rank_agreement": {
+        "mean": -0.3115,
+        "ci95": 0.10543,
+        "std": 0.32965,
+        "n": 40
+      },
+      "suppression_rate": {
+        "mean": 0.25667,
+        "ci95": 0.07171,
+        "std": 0.02887,
+        "n_seeds": 3,
+        "per_seed": [
+          0.24,
+          0.29,
+          0.24
+        ]
+      },
+      "pred_preservation_rate": {
+        "mean": 1.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "Robust LIME (KNN-DCA)": {
+      "latency_ms": {
+        "mean": 12.10783,
+        "ci95": 0.07596,
+        "std": 0.03058,
+        "n_seeds": 3,
+        "per_seed": [
+          12.13616,
+          12.07542,
+          12.11192
+        ]
+      },
+      "stability_mean": {
+        "mean": -1.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 0,
+        "per_seed": [
+          -1.0,
+          -1.0,
+          -1.0
+        ]
+      },
+      "stability_std": {
+        "mean": -1.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 0,
+        "per_seed": [
+          -1.0,
+          -1.0,
+          -1.0
+        ]
+      },
+      "deletion_auc": {
+        "mean": 0.76043,
+        "ci95": 0.07852,
+        "std": 0.03161,
+        "n_seeds": 3,
+        "per_seed": [
+          0.78502,
+          0.77149,
+          0.72477
+        ]
+      },
+      "insertion_auc": {
+        "mean": 0.59807,
+        "ci95": 0.00927,
+        "std": 0.00373,
+        "n_seeds": 3,
+        "per_seed": [
+          0.59829,
+          0.60169,
+          0.59424
+        ]
+      },
+      "feasibility": {
+        "mean": 1.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "bypass_rate": {
+        "mean": 0.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "rank_agreement": {
+        "mean": -0.38398,
+        "ci95": 0.10068,
+        "std": 0.31479,
+        "n": 40
+      },
+      "suppression_rate": {
+        "mean": 0.27,
+        "ci95": 0.04968,
+        "std": 0.02,
+        "n_seeds": 3,
+        "per_seed": [
+          0.25,
+          0.29,
+          0.27
+        ]
+      },
+      "pred_preservation_rate": {
+        "mean": 1.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "Integrated Gradients": {
+      "latency_ms": {
+        "mean": 4.89705,
+        "ci95": 0.14693,
+        "std": 0.05915,
+        "n_seeds": 3,
+        "per_seed": [
+          4.86895,
+          4.85718,
+          4.965
+        ]
+      },
+      "stability_mean": {
+        "mean": 0.99798,
+        "ci95": 0.0003,
+        "std": 0.00012,
+        "n_seeds": 3,
+        "per_seed": [
+          0.99787,
+          0.99796,
+          0.99811
+        ]
+      },
+      "stability_std": {
+        "mean": 0.00068,
+        "ci95": 0.00011,
+        "std": 4e-05,
+        "n_seeds": 3,
+        "per_seed": [
+          0.00072,
+          0.00069,
+          0.00063
+        ]
+      },
+      "deletion_auc": {
+        "mean": 0.60805,
+        "ci95": 0.08662,
+        "std": 0.03487,
+        "n_seeds": 3,
+        "per_seed": [
+          0.63658,
+          0.61839,
+          0.56918
+        ]
+      },
+      "insertion_auc": {
+        "mean": 0.74579,
+        "ci95": 0.01476,
+        "std": 0.00594,
+        "n_seeds": 3,
+        "per_seed": [
+          0.74554,
+          0.75184,
+          0.73997
+        ]
+      },
+      "feasibility": {
+        "mean": -1.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 0,
+        "per_seed": [
+          -1.0,
+          -1.0,
+          -1.0
+        ]
+      },
+      "bypass_rate": {
+        "mean": 0.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "rank_agreement": {
+        "mean": -0.0626,
+        "ci95": 0.09745,
+        "std": 0.30471,
+        "n": 40
+      },
+      "suppression_rate": {
+        "mean": 0.56765,
+        "ci95": 0.00852,
+        "std": 0.00343,
+        "n_seeds": 3,
+        "per_seed": [
+          0.57151,
+          0.56496,
+          0.56649
+        ]
+      },
+      "pred_preservation_rate": {
+        "mean": 1.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "SHAP": {
+      "latency_ms": {
+        "mean": 509.66787,
+        "ci95": 0.69636,
+        "std": 0.56082,
+        "n_seeds": 5,
+        "per_seed": [
+          509.76468,
+          509.55889,
+          510.54131,
+          509.01022,
+          509.46428
+        ]
+      },
+      "stability_mean": {
+        "mean": 0.98166,
+        "ci95": 0.00277,
+        "std": 0.00223,
+        "n_seeds": 5,
+        "per_seed": [
+          0.9842,
+          0.98353,
+          0.97947,
+          0.98171,
+          0.97939
+        ]
+      },
+      "stability_std": {
+        "mean": 0.0145,
+        "ci95": 0.00132,
+        "std": 0.00106,
+        "n_seeds": 5,
+        "per_seed": [
+          0.01287,
+          0.01505,
+          0.01556,
+          0.01405,
+          0.01498
+        ]
+      },
+      "deletion_auc": {
+        "mean": 0.50405,
+        "ci95": 0.02937,
+        "std": 0.02366,
+        "n_seeds": 5,
+        "per_seed": [
+          0.53959,
+          0.51022,
+          0.48085,
+          0.48412,
+          0.50548
+        ]
+      },
+      "insertion_auc": {
+        "mean": 0.81116,
+        "ci95": 0.00667,
+        "std": 0.00537,
+        "n_seeds": 5,
+        "per_seed": [
+          0.8197,
+          0.81098,
+          0.81185,
+          0.80734,
+          0.80592
+        ]
+      },
+      "feasibility": {
+        "mean": -1.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 0,
+        "per_seed": [
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0
+        ]
+      },
+      "bypass_rate": {
+        "mean": 0.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 5,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "rank_agreement": {
+        "mean": -1.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 0,
+        "per_seed": [
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0
+        ]
+      },
+      "suppression_rate": {
+        "mean": 0.001,
+        "ci95": 0.00278,
+        "std": 0.00224,
+        "n_seeds": 5,
+        "per_seed": [
+          0.005,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "pred_preservation_rate": {
+        "mean": 1.0,
+        "ci95": 0.0,
+        "std": 0.0,
+        "n_seeds": 5,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  }
+}
