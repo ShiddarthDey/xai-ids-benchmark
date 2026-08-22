@@ -3,6 +3,7 @@ import urllib.request
 import pandas as pd
 import numpy as np
 from sklearn.preprocessing import StandardScaler, OneHotEncoder
+from sklearn.model_selection import train_test_split
 
 COLUMNS = [
     'duration', 'protocol_type', 'service', 'flag', 'src_bytes', 'dst_bytes',
@@ -117,7 +118,7 @@ def create_lstm_sequences(X, y, time_steps=10):
         ys.append(y[i])
     return np.array(Xs), np.array(ys)
 
-def download_cicids2017_subset(dest_path, num_lines=15000):
+def download_cicids2017_subset(dest_path, num_lines=None, rows_per_class=7500):
     url = "https://huggingface.co/datasets/c01dsnap/CIC-IDS2017/resolve/main/Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv"
     print(f"Downloading CICIDS2017 subset from {url}...")
     os.makedirs(os.path.dirname(dest_path), exist_ok=True)
@@ -128,11 +129,28 @@ def download_cicids2017_subset(dest_path, num_lines=15000):
         )
         with urllib.request.urlopen(req) as response:
             with open(dest_path, 'w', encoding='utf-8', errors='ignore') as f:
+                # The PortScan attack block starts late in the capture, so the
+                # first N rows are almost entirely BENIGN. Stream the file and
+                # keep up to rows_per_class rows per class so the subset is
+                # balanced and both classes appear in train and test.
+                counts = {0: 0, 1: 0}
                 for idx, line in enumerate(response):
-                    f.write(line.decode('utf-8', errors='ignore'))
-                    if idx >= num_lines:
+                    if num_lines is not None and idx > num_lines:
                         break
-        print(f"Downloaded first {num_lines} rows of CICIDS2017 successfully!")
+                    line = line.decode('utf-8', errors='ignore')
+                    if idx == 0:
+                        f.write(line)
+                        continue
+                    label = line.strip().split(',')[-1]
+                    cls = 0 if 'benign' in label.lower() else 1
+                    if counts[cls] >= rows_per_class:
+                        continue
+                    counts[cls] += 1
+                    f.write(line)
+                    if counts[0] >= rows_per_class and counts[1] >= rows_per_class:
+                        break
+        print(f"Downloaded CICIDS2017 subset successfully! "
+              f"(BENIGN={counts[0]}, PortScan={counts[1]})")
     except Exception as e:
         print(f"Error streaming CICIDS2017: {e}")
         raise
@@ -173,12 +191,12 @@ def load_and_preprocess_cicids2017(data_dir):
     scaler = StandardScaler()
     X_scaled = scaler.fit_transform(X_raw)
 
-    # Chronological train-test split
-    split_idx = int(len(X_scaled) * 0.8)
-    X_train = X_scaled[:split_idx]
-    y_train = y[:split_idx]
-    X_test = X_scaled[split_idx:]
-    y_test = y[split_idx:]
+    # Stratified random split (fixed seed for reproducibility) so both
+    # classes appear in train and test. The previous chronological split
+    # left the test set single-class, making accuracy degenerate.
+    X_train, X_test, y_train, y_test = train_test_split(
+        X_scaled, y, test_size=0.2, random_state=42, stratify=y
+    )
 
     return {
         'X_train': X_train,
