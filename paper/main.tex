@@ -376,7 +376,12 @@ so a conclusion drawn from one may not hold under the other.
 
 \section{Limitations}
 Detectors are fixed checkpoints, so our confidence intervals capture
-sample/seed---not training---variance. We study two datasets and one attack family
+sample/seed---not training---variance. Our detectors are deliberately
+lightweight baselines rather than tuned state-of-the-art systems; in particular
+GCN-Temporal is weak on both datasets (Table~\ref{tab:acc}), which we consider
+acceptable because the benchmark targets explainer behavior across diverse
+detector families, not detector leaderboard performance---but conclusions about
+explainer quality on highly-optimized detectors may differ. We study two datasets and one attack family
 in depth; extending to UNSW-NB15~\cite{moustafa2015unsw} and additional published attacks is future work.
 DFR currently targets one-hot integrity; richer protocol-level constraints (valid
 flag transitions, checksum relationships) are a natural extension.
