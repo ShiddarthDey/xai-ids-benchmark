@@ -385,6 +385,19 @@ def main():
         print(f"  {ds.upper():8s}  " +
               "  ".join(f"{m}={v:.4f}" for m, v in accs.items()))
 
+    # Persist final accuracies so they are never stdout-only. Merge with any
+    # existing log so datasets not trained in this run keep their values.
+    acc_log_path = os.path.join(checkpoints_dir, 'training_accuracy.json')
+    acc_log = {}
+    if os.path.exists(acc_log_path):
+        with open(acc_log_path) as f:
+            acc_log = json.load(f)
+    for ds, accs in all_accs.items():
+        acc_log.setdefault(ds, {}).update(accs)
+    with open(acc_log_path, 'w') as f:
+        json.dump(acc_log, f, indent=2)
+    print("  Accuracy log saved to:", acc_log_path)
+
     print("\n[Done] All checkpoints and benchmark reports saved to:", checkpoints_dir)
 
 
