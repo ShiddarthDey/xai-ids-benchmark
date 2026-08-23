@@ -47,7 +47,8 @@ $100\%$ of samples (DFR $=0.00$), whereas DCA repairs them to full validity
 (DFR $=1.00$) while \emph{improving} stability. We further find that (i) IG is the
 most stable explainer for deep and graph detectors ($0.998\pm0.000$) and the only
 method whose feature rankings ever agree with SHAP, (ii) LIME and SHAP disagree
-systematically (Spearman $\rho<0$ in every configuration), and (iii) high stability
+systematically (Spearman $\rho<0$ in 39 of 40 model/dataset configurations, the
+sole exception statistically indistinguishable from zero), and (iii) high stability
 does not imply adversarial robustness. U-XAI-IDS and all code are released to
 support reproducible, apples-to-apples comparison of IDS explanations.
 \end{abstract}
@@ -196,12 +197,15 @@ fraction of the cost.
 \section{Experimental Setup}
 We use NSL-KDD~\cite{tavallaee2009nslkdd} (5-class) and
 CICIDS2017~\cite{sharafaldin2018cicids} (binary), with standard preprocessing and
-one-hot encoding of categorical fields. Table~\ref{tab:acc} reports detector
+one-hot encoding of categorical fields. For CICIDS2017 we use a balanced subset of
+the Friday-afternoon PortScan capture (7{,}500 BENIGN and 7{,}500 PortScan flows)
+with a stratified 80/20 split (seed 42); NSL-KDD uses its standard train/test
+split. Table~\ref{tab:acc} reports detector
 accuracy. All explainers are evaluated on the same held-out instances per seed.
 Code, checkpoints, and the reproducible harness are released with the paper.
 
 \begin{table}[t]
-\caption{Detector accuracy (fill from training logs).}
+\caption{Detector accuracy on the held-out test sets.}
 \label{tab:acc}
 \centering
 \footnotesize
@@ -211,8 +215,8 @@ Code, checkpoints, and the reproducible harness are released with the paper.
 \toprule
 Dataset & RF & LSTM & GCN-Serv. & GCN-Temp. \\
 \midrule
-NSL-KDD    & 0.XX & 0.XX & 0.XX & 0.XX \\
-CICIDS2017 & 0.XX & 0.XX & 0.XX & 0.XX \\
+NSL-KDD    & 0.7437 & 0.7223 & 0.6611 & 0.4516 \\
+CICIDS2017 & 0.9997 & 0.9950 & 0.9790 & 0.6485 \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -265,7 +269,7 @@ full one-hot feasibility on NSL-KDD, unlike their non-DCA counterparts.}
 Table~\ref{tab:stab} reports Lipschitz stability. IG is the most stable explainer
 across all deep and graph detectors ($0.998\pm0.000$), followed by SHAP; LIME
 variants are markedly less stable and highly configuration-dependent (e.g.,
-GCN-Temporal). KNN-LIME stability is undefined on NSL-KDD (N/A): its
+GCN-Temporal). KNN-LIME stability is undefined on both datasets (N/A): its
 manifold-constrained neighbourhood never crosses the decision boundary for
 confident predictions, so the local surrogate is flat---an interpretable artifact
 we surface rather than hide. Fidelity (deletion AUC) is competitive across
@@ -273,7 +277,7 @@ explainers; the full fidelity table and the stability--fidelity trade-off
 (Fig.~\ref{fig:sf}) are provided in the released results.
 
 \begin{table}[t]
-\caption{Lipschitz stability (NSL-KDD), mean\,$\pm$\,95\% CI.}
+\caption{Lipschitz stability (NSL-KDD and CICIDS2017), mean\,$\pm$\,95\% CI.}
 \label{tab:stab}
 \centering
 \footnotesize
@@ -283,11 +287,19 @@ explainers; the full fidelity table and the stability--fidelity trade-off
 \toprule
 Explainer & RF & LSTM & GCN-S & GCN-T \\
 \midrule
+\multicolumn{5}{l}{\emph{NSL-KDD}}\\
 SHAP                 & \pmci{0.52}{0.06} & \pmci{0.94}{0.01} & \pmci{0.96}{0.01} & \pmci{0.98}{0.00} \\
 Standard LIME        & \pmci{0.52}{0.03} & \pmci{0.89}{0.02} & \pmci{0.65}{0.10} & \pmci{0.11}{0.01} \\
 Robust LIME (Cov.)   & \pmci{0.38}{0.04} & \pmci{0.36}{0.02} & \pmci{0.83}{0.10} & \pmci{0.06}{0.02} \\
 Robust LIME (Cov.-DCA)& \pmci{0.45}{0.04} & \pmci{0.54}{0.04} & \pmci{0.94}{0.00} & \pmci{0.12}{0.02} \\
 \textbf{Integrated Grad.} & -- & \textbf{\pmci{1.00}{0.00}} & \textbf{\pmci{1.00}{0.00}} & \textbf{\pmci{1.00}{0.00}} \\
+\midrule
+\multicolumn{5}{l}{\emph{CICIDS2017}}\\
+SHAP                 & \pmci{0.45}{0.13} & \pmci{0.96}{0.01} & \pmci{0.93}{0.05} & \pmci{0.95}{0.01} \\
+Standard LIME        & \pmci{0.69}{0.02} & \pmci{0.70}{0.05} & \pmci{0.80}{0.03} & \pmci{0.10}{0.03} \\
+Robust LIME (Cov.)   & \pmci{0.54}{0.04} & \pmci{0.13}{0.03} & \pmci{0.33}{0.06} & \pmci{0.09}{0.03} \\
+Robust LIME (Cov.-DCA)& \pmci{0.55}{0.03} & \pmci{0.14}{0.03} & \pmci{0.31}{0.06} & \pmci{0.09}{0.03} \\
+\textbf{Integrated Grad.} & -- & \textbf{\pmci{0.99}{0.00}} & \textbf{\pmci{0.99}{0.00}} & \textbf{\pmci{1.00}{0.00}} \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -301,16 +313,19 @@ the high-stability region; LIME variants spread lower.}
 \end{figure}
 
 \subsection{Inter-Explainer Rank Agreement}
-Table~\ref{tab:ira} and Fig.~\ref{fig:ira} report IRA against SHAP. Every LIME
-variant disagrees with SHAP in \emph{every} model/dataset configuration
-($\rho<0$), often strongly (down to $-0.69$). IG is the sole explainer that ever
-agrees with SHAP, reaching $\rho=+0.53$ on NSL-KDD LSTM. That the two
+Table~\ref{tab:ira} and Fig.~\ref{fig:ira} report IRA against SHAP. LIME
+variants disagree with SHAP in 39 of 40 model/dataset configurations
+($\rho<0$), often strongly (down to $-0.60$); the sole exception (Standard LIME
+on CICIDS2017 RF, $\rho=0.03\pm0.05$) is statistically indistinguishable from
+zero. IG is the only explainer that attains significant agreement with SHAP,
+reaching $\rho=+0.53$ on NSL-KDD LSTM, $+0.65$ on CICIDS2017 LSTM, and $+0.60$
+on CICIDS2017 GCN-Temporal. That the two
 perturbation-based methods (SHAP, LIME) rank features oppositely while the
 gradient-based method aligns with SHAP is a concrete argument for why a
 \emph{unified} benchmark---rather than any single explainer---is needed for IDS.
 
 \begin{table}[t]
-\caption{Inter-Explainer Rank Agreement vs.\ SHAP (Spearman $\rho$), NSL-KDD.}
+\caption{Inter-Explainer Rank Agreement vs.\ SHAP (Spearman $\rho$), NSL-KDD and CICIDS2017.}
 \label{tab:ira}
 \centering
 \footnotesize
@@ -320,10 +335,17 @@ gradient-based method aligns with SHAP is a concrete argument for why a
 \toprule
 Explainer & RF & LSTM & GCN-S & GCN-T \\
 \midrule
+\multicolumn{5}{l}{\emph{NSL-KDD}}\\
 Standard LIME        & \pmci{-0.56}{0.02} & \pmci{-0.39}{0.06} & \pmci{-0.35}{0.08} & \pmci{-0.41}{0.08} \\
 Robust LIME (Cov.)   & \pmci{-0.55}{0.06} & \pmci{-0.51}{0.06} & \pmci{-0.46}{0.06} & \pmci{-0.61}{0.06} \\
 Robust LIME (KNN)    & \pmci{-0.31}{0.02} & \pmci{-0.32}{0.09} & \pmci{-0.26}{0.10} & \pmci{-0.31}{0.11} \\
 \textbf{Integrated Grad.} & -- & \textbf{\pmci{0.53}{0.07}} & \pmci{0.08}{0.08} & \pmci{-0.06}{0.10} \\
+\midrule
+\multicolumn{5}{l}{\emph{CICIDS2017}}\\
+Standard LIME        & \pmci{0.03}{0.05} & \pmci{-0.36}{0.10} & \pmci{-0.32}{0.09} & \pmci{-0.45}{0.08} \\
+Robust LIME (Cov.)   & \pmci{-0.11}{0.04} & \pmci{-0.51}{0.07} & \pmci{-0.39}{0.10} & \pmci{-0.40}{0.07} \\
+Robust LIME (KNN)    & \pmci{-0.21}{0.04} & \pmci{-0.32}{0.16} & \pmci{-0.38}{0.09} & \pmci{-0.54}{0.11} \\
+\textbf{Integrated Grad.} & -- & \textbf{\pmci{0.65}{0.06}} & \pmci{-0.03}{0.10} & \textbf{\pmci{0.60}{0.05}} \\
 \bottomrule
 \end{tabular}}
 \end{table}
