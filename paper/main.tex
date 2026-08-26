@@ -18,11 +18,9 @@
 
 \title{U-XAI-IDS: A Unified Benchmark for Domain-Feasible and\\ Adversarially-Robust Explainability in Intrusion Detection}
 
-\author{\IEEEauthorblockN{Tushar Dey}
-\IEEEauthorblockA{%
-\textit{Department of Computer Science},
-\textit{Your Institution}\\
-City, Country\\
+\author{\IEEEauthorblockN{Shiddarth Dey Tusar}
+\IEEEauthorblockA{\textit{Charles Sturt University}\\
+New South Wales, Australia\\
 \texttt{tusardey77@gmail.com}}}
 
 \maketitle
@@ -269,7 +267,12 @@ full one-hot feasibility on NSL-KDD, unlike their non-DCA counterparts.}
 Table~\ref{tab:stab} reports Lipschitz stability. IG is the most stable explainer
 across all deep and graph detectors ($0.998\pm0.000$), followed by SHAP; LIME
 variants are markedly less stable and highly configuration-dependent (e.g.,
-GCN-Temporal). KNN-LIME stability is undefined on both datasets (N/A): its
+GCN-Temporal). IG's near-perfect score is expected rather than an artifact:
+for confident predictions the network operates in a near-linear region of its
+input space, where gradients---and hence the path-integrated
+attributions---vary smoothly under small perturbations. As Section~VI-D shows,
+however, such stability characterizes only the explanation map and does not
+imply adversarial robustness. KNN-LIME stability is undefined on both datasets (N/A): its
 manifold-constrained neighbourhood never crosses the decision boundary for
 confident predictions, so the local surrogate is flat---an interpretable artifact
 we surface rather than hide. Fidelity (deletion AUC) is competitive across

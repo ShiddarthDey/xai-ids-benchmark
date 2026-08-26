@@ -2,10 +2,14 @@
 make_figures.py — Generate all paper figures & tables from cached evaluation_results_*.json
 Avoids re-running the (slow) benchmark; uses the verified results on disk.
 """
-import os, json, warnings
+import os, sys, json, warnings
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
 import numpy as np
 import matplotlib
 matplotlib.use('Agg')
+matplotlib.rcParams['pdf.fonttype'] = 42
+matplotlib.rcParams['ps.fonttype'] = 42
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
@@ -108,7 +112,7 @@ for ds_name, bench in all_bench.items():
             ppr_s = 'N/A' if ppr < 0 else f'{ppr:.3f}'
             out(f'  {e:<14}{byp:>10.3f}{sup_s:>10}{ppr_s:>11}')
 
-with open(os.path.join(FIG, 'tables.txt'), 'w') as f:
+with open(os.path.join(FIG, 'tables.txt'), 'w', encoding='utf-8') as f:
     f.write(buf.getvalue())
 
 # ---------------------------------------------------------------------------
