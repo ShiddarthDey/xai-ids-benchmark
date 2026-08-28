@@ -2,14 +2,20 @@ import os
 import urllib.request
 
 def download_file(url, dest_path):
+    if os.path.exists(dest_path):
+        print(f"Already present, skipping: {dest_path}")
+        return
     print(f"Downloading {url} to {dest_path}...")
     os.makedirs(os.path.dirname(dest_path), exist_ok=True)
-    try:
-        urllib.request.urlretrieve(url, dest_path)
-        print("Download complete.")
-    except Exception as e:
-        print(f"Error downloading {url}: {e}")
-        raise
+    for attempt in range(1, 4):
+        try:
+            urllib.request.urlretrieve(url, dest_path)
+            print("Download complete.")
+            return
+        except Exception as e:
+            print(f"Attempt {attempt} failed: {e}")
+            if attempt == 3:
+                raise
 
 def main():
     base_url = "https://raw.githubusercontent.com/HoaNP/NSL-KDD-DataSet/master/"
