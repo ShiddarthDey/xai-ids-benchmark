@@ -290,7 +290,7 @@ class TestXAIIDSPipeline(unittest.TestCase):
             mode='knn',
             K=3
         )
-        stability = calculate_lipschitz_stability(
+        stab_mean, stab_std = calculate_lipschitz_stability(
             model=rf,
             explainer_wrapper=robust_lime,
             x_sample=x_sample,
@@ -299,7 +299,8 @@ class TestXAIIDSPipeline(unittest.TestCase):
             noise_std=0.05,
             num_perturbations=3
         )
-        self.assertTrue(isinstance(stability, float))
+        self.assertTrue(isinstance(stab_mean, float))
+        self.assertTrue(isinstance(stab_std, float))
         
         # Test XAI Suite benchmarking
         results = benchmark_xai_suite(
@@ -312,7 +313,8 @@ class TestXAIIDSPipeline(unittest.TestCase):
             num_samples=2
         )
         self.assertIn("latency_ms", results)
-        self.assertIn("stability", results)
+        self.assertIn("stability_mean", results)
+        self.assertIn("stability_std", results)
         self.assertIn("deletion_auc", results)
         self.assertIn("insertion_auc", results)
         self.assertIn("feasibility", results)
