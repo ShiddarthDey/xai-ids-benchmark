@@ -1,0 +1,14 @@
+{
+  "title": "U-XAI-IDS: A Unified Benchmark for Domain-Feasible and Adversarially-Robust Explainability in Intrusion Detection",
+  "description": "Code, checkpoints, and the resumable evaluation harness for U-XAI-IDS, a unified benchmark scoring IDS explanations (SHAP, LIME variants, Integrated Gradients) on fidelity, stability, domain feasibility, inter-explainer agreement, and adversarial robustness across four detector families and two datasets (NSL-KDD, CICIDS2017). Introduces Domain-Constraint-Aware (DCA) perturbation and the Domain Feasibility Rate (DFR) metric. Paper PDF is available in the repository and as a linked Zenodo record.",
+  "creators": [
+    {
+      "name": "Tusar, Shiddarth Dey",
+      "affiliation": "Charles Sturt University",
+      "orcid": "0009-0003-1446-9408"
+    }
+  ],
+  "keywords": ["explainable AI", "intrusion detection", "SHAP", "LIME", "integrated gradients", "adversarial robustness", "graph neural networks", "benchmark"],
+  "license": "MIT",
+  "upload_type": "software"
+}
